@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIKOREA | AI 구인·구직 포털</title>
+<meta name="description" content="사람 대신 일할 AI를 구하는 곳. AI 구함 공고를 올리면 검증된 AI 빌더가 지원하고, 안전정산으로 납품·검수·정산까지 진행합니다.">
+<style>
+/* ============ base ============ */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#F4F6F9;color:#1F2937;
+  font-family:"Malgun Gothic","맑은 고딕",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+  font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;
+}
+h1,h2,h3,h4,p,ul,li,dl,dd{margin:0;padding:0}
+ul,li{list-style:none}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:14px;color:#1F2937}
+[hidden]{display:none!important}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+
+/* ============ buttons ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  border-radius:4px;border:1px solid transparent;font-weight:700;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.btn-sm{height:32px;padding:0 11px;font-size:12.5px}
+.btn-md{height:38px;padding:0 15px;font-size:13px}
+.btn-lg{height:46px;padding:0 18px;font-size:14px}
+.btn-blue{background:#2B66F6;border-color:#2B66F6;color:#fff}
+.btn-blue:hover{background:#1E4FD8;border-color:#1E4FD8}
+.btn-line{background:#fff;border-color:#CBD5E1;color:#374151}
+.btn-line:hover{border-color:#94A3B8;background:#F8FAFC}
+.btn-blue-line{background:#fff;border-color:#2B66F6;color:#2B66F6}
+.btn-blue-line:hover{background:#F2F6FF}
+.btn-ghost{background:#fff;border-color:#E5E7EB;color:#4B5563}
+.btn-ghost:hover{background:#F8FAFC}
+.btn-dark{background:#1E293B;border-color:#1E293B;color:#fff}
+.btn-full{width:100%}
+.link-title{
+  background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;
+  letter-spacing:inherit;line-height:inherit;overflow-wrap:break-word;
+}
+.link-title:hover{color:#2B66F6;text-decoration:underline;text-underline-offset:2px}
+
+/* ============ header ============ */
+.util{background:#fff;border-bottom:1px solid #E9EDF2}
+.util .wrap{display:flex;justify-content:flex-end;align-items:center;height:34px}
+.util li{display:flex;align-items:center;border-left:1px solid #E5E7EB}
+.util li:first-child{border-left:0}
+.util button,.util a{
+  background:none;border:0;padding:0 11px;height:14px;line-height:14px;
+  font-size:12px;color:#6B7280;
+}
+.util button:hover,.util a:hover{color:#2B66F6}
+.util .strong{color:#334155;font-weight:700}
+
+.hd{background:#fff;border-bottom:1px solid #E5E7EB}
+.hd .wrap{display:flex;align-items:center;gap:26px;height:84px}
+.brand{display:flex;flex-direction:column;gap:3px;flex:none}
+.brand b{font-size:28px;font-weight:800;letter-spacing:-1.7px;line-height:1;color:#1E293B}
+.brand b .ai{color:#2B66F6}
+.brand span{font-size:11px;color:#94A3B8;letter-spacing:.1px}
+
+.search-area{flex:1;min-width:0;max-width:600px}
+.search-form{display:flex;height:48px;border:2px solid #2B66F6;border-radius:4px;background:#fff;overflow:hidden}
+.search-form input{
+  flex:1;min-width:0;height:100%;border:0;outline:0;padding:0 14px;font-size:14px;background:transparent;
+}
+.search-form input::placeholder{color:#9CA3AF}
+.search-form button{flex:none;width:54px;border:0;background:#2B66F6;color:#fff;display:grid;place-items:center}
+.search-form button:hover{background:#1E4FD8}
+.hot{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:#9CA3AF;flex-wrap:wrap}
+.hot b{font-weight:700;color:#8A94A3}
+.hot button{background:none;border:0;padding:0;font-size:12px;color:#4B5563}
+.hot button:hover{color:#2B66F6;text-decoration:underline;text-underline-offset:2px}
+.hd-acts{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+
+.gnb{background:#fff;border-top:1px solid #EEF1F5}
+.gnb .wrap{display:flex;align-items:center;height:46px;gap:2px}
+.gnb button{
+  height:46px;display:inline-flex;align-items:center;padding:0 14px;
+  background:none;border:0;border-bottom:2px solid transparent;
+  font-size:15px;font-weight:700;color:#334155;letter-spacing:-.3px;
+}
+.gnb button:hover{color:#2B66F6}
+.gnb button.on{color:#2B66F6;border-bottom-color:#2B66F6}
+.gnb .stat{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;color:#94A3B8;padding-right:2px}
+.gnb .stat .dot{width:6px;height:6px;border-radius:50%;background:#22C55E;display:inline-block}
+
+/* ============ layout ============ */
+.main-col{min-width:0}
+.layout{
+  max-width:1280px;margin:0 auto;padding:22px 20px 60px;
+  display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:20px;align-items:start;
+}
+
+/* ============ filters ============ */
+.filters{background:#fff;border:1px solid #E5E7EB;border-radius:6px;padding:4px 16px 10px;margin-bottom:22px}
+.f-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0}
+.f-row + .f-row{border-top:1px dashed #EEF1F5}
+.f-label{flex:none;width:56px;font-size:12.5px;font-weight:700;color:#64748B;padding-top:7px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.chip{
+  height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:5px;
+  border:1px solid #E5E7EB;border-radius:4px;background:#fff;
+  font-size:12.5px;color:#475569;
+}
+.chip:hover{border-color:#BFD3F8;color:#1B4FD8}
+.chip .cnt{font-size:11px;color:#94A3B8}
+.chip[aria-pressed="true"]{background:#EAF1FF;border-color:#9DBCFB;color:#1B4FD8;font-weight:700}
+.chip[aria-pressed="true"] .cnt{color:#2B66F6}
+.f-sort{margin-left:auto;display:flex;align-items:center;gap:8px;padding-top:4px}
+.f-sort select{
+  height:32px;border:1px solid #CBD5E1;border-radius:4px;background:#fff;
+  padding:0 26px 0 9px;font-size:12.5px;color:#334155;outline:0;
+}
+.f-sort select:focus{border-color:#2B66F6}
+.f-total{font-size:12px;color:#94A3B8}
+.f-total b{color:#2B66F6;font-weight:800}
+
+/* ============ section ============ */
+.sec{margin-bottom:32px}
+.sec-head{display:flex;align-items:flex-end;gap:9px;margin-bottom:12px;flex-wrap:wrap}
+.sec-head h2{font-size:20px;font-weight:800;letter-spacing:-.7px;color:#1E293B;line-height:1.2}
+.sec-head .cnt{font-size:13px;font-weight:700;color:#2B66F6;padding-bottom:2px}
+.sec-head .desc{font-size:12px;color:#94A3B8;padding-bottom:2px}
+.sec-head .more{
+  margin-left:auto;display:inline-flex;align-items:center;gap:3px;
+  font-size:12px;color:#7B8794;background:none;border:0;padding:0 0 2px;
+}
+.sec-head .more:hover{color:#2B66F6}
+
+/* tags */
+.tag{
+  display:inline-block;padding:2px 6px;border:1px solid #E5E7EB;background:#F8FAFC;
+  border-radius:3px;font-size:11px;color:#64748B;line-height:1.45;white-space:nowrap;
+}
+.tag-cat{background:#EEF4FF;border-color:#D6E4FF;color:#2B66F6;font-weight:700}
+.tag-hot{background:#FFF1F1;border-color:#FFD7D7;color:#E5484D;font-weight:700}
+.dday{color:#E5484D;font-weight:800;font-size:12px;letter-spacing:-.2px}
+
+/* ============ spotlight ============ */
+.spot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.spot{
+  display:flex;flex-direction:column;min-height:184px;
+  background:#fff;border:1px solid #E5E7EB;border-top:2px solid #2B66F6;border-radius:6px;
+  padding:14px 14px 12px;
+}
+.spot:hover{border-color:#C9D8F5;border-top-color:#2B66F6;box-shadow:0 2px 8px rgba(30,41,59,.05)}
+.spot-co{font-size:12px;color:#7B8794;margin-bottom:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spot h3{
+  font-size:14.5px;font-weight:700;line-height:1.42;letter-spacing:-.35px;color:#1E293B;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  min-height:41px;
+}
+.spot-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.spot-pay{margin-top:auto;padding-top:10px;font-size:14px;font-weight:800;color:#1E293B;letter-spacing:-.3px}
+.spot-pay span{margin-left:4px;font-size:11.5px;font-weight:600;color:#94A3B8;letter-spacing:0}
+.spot-foot{
+  display:flex;align-items:center;gap:6px;margin-top:9px;padding-top:9px;
+  border-top:1px solid #F1F4F8;font-size:11.5px;color:#7B8794;
+}
+.spot-foot .btn{margin-left:auto}
+
+/* ============ job list ============ */
+.list-box{background:#fff;border:1px solid #E5E7EB;border-radius:6px;overflow:hidden}
+.list-head{
+  display:grid;grid-template-columns:124px minmax(0,1fr) 100px 104px 122px;gap:12px;
+  padding:9px 16px;background:#F8FAFC;border-bottom:1px solid #E5E7EB;
+  font-size:11.5px;font-weight:700;color:#94A3B8;
+}
+.list-head span:nth-child(3),.list-head span:nth-child(4){text-align:right}
+.job-row{
+  display:grid;grid-template-columns:124px minmax(0,1fr) 100px 104px 122px;gap:12px;
+  padding:15px 16px;border-bottom:1px solid #F1F4F8;align-items:center;
+  transition:background .15s;
+}
+.job-row:last-child{border-bottom:0}
+.job-row:hover{background:#FBFCFE}
+.job-row.is-new{background:#F2F7FF;box-shadow:inset 3px 0 0 #2B66F6}
+.job-row .co{min-width:0}
+.co-name{display:block;font-size:13px;font-weight:700;color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.co-sub{display:block;font-size:11.5px;color:#94A3B8;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.job-row .rmain{min-width:0}
+.rtitle{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.rtitle .link-title{font-size:15px;font-weight:700;letter-spacing:-.35px;color:#1E293B;line-height:1.45}
+.rtags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.rsub{font-size:12px;color:#94A3B8;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rpay{text-align:right}
+.rpay b{display:block;font-size:14px;font-weight:800;color:#1E293B;letter-spacing:-.3px}
+.rpay span{display:block;font-size:11.5px;color:#94A3B8;margin-top:2px}
+.rmeta{display:flex;flex-direction:column;align-items:flex-end;gap:1px;font-size:11.5px;color:#7B8794}
+.rmeta .term{color:#94A3B8}
+.racts{display:flex;flex-direction:column;gap:4px}
+.racts .btn{width:100%}
+.empty{padding:56px 20px;text-align:center;color:#94A3B8;font-size:13px}
+.empty b{display:block;font-size:15px;font-weight:700;color:#475569;margin-bottom:6px}
+.empty .btn{margin-top:14px}
+
+/* ============ AI cards ============ */
+.ai-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ai-card{background:#fff;border:1px solid #E5E7EB;border-radius:6px;padding:14px;display:flex;flex-direction:column}
+.ai-card:hover{border-color:#C9D8F5;box-shadow:0 2px 8px rgba(30,41,59,.05)}
+.ai-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:9px}
+.ai-logo{
+  width:40px;height:40px;border-radius:6px;background:#EEF4FF;color:#2B66F6;
+  display:grid;place-items:center;font-size:12px;font-weight:800;letter-spacing:-.5px;flex:none;
+}
+.ai-verified{display:inline-flex;align-items:center;gap:3px;padding:2px 5px;border-radius:3px;background:#E9F7F1;color:#0E8A5F;font-size:10.5px;font-weight:800}
+.ai-card h3{font-size:14.5px;font-weight:800;color:#1E293B;letter-spacing:-.3px}
+.ai-builder{font-size:11.5px;color:#94A3B8;margin-top:2px}
+.ai-desc{
+  font-size:12.5px;color:#4B5563;line-height:1.55;margin-top:9px;min-height:39px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.ai-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.ai-price{margin-top:10px;padding-top:10px;border-top:1px solid #F1F4F8;font-size:13px;font-weight:800;color:#1E293B}
+.ai-price span{margin-left:4px;font-size:11.5px;font-weight:600;color:#94A3B8}
+.ai-meta{font-size:11.5px;color:#7B8794;margin-top:4px}
+.ai-acts{display:flex;gap:6px;margin-top:11px}
+.ai-acts .btn{flex:1}
+
+/* ============ sidebar ============ */
+.side{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border:1px solid #E5E7EB;border-radius:6px;overflow:hidden}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px 0}
+.card-h h3{font-size:14px;font-weight:800;color:#1E293B;letter-spacing:-.3px}
+.card-h .live{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:#E5484D}
+.card-h .live i{width:5px;height:5px;border-radius:50%;background:#E5484D;display:inline-block}
+.card-b{padding:12px 16px 16px}
+
+.tabs{display:flex;border-bottom:1px solid #E5E7EB}
+.tabs button{
+  flex:1;height:44px;background:#fff;border:0;border-bottom:2px solid transparent;
+  font-size:13px;font-weight:700;color:#94A3B8;
+}
+.tabs button.on{color:#2B66F6;border-bottom-color:#2B66F6}
+.member{padding:14px 16px 16px}
+.member p{font-size:12.5px;color:#64748B;line-height:1.6}
+.member p b{color:#334155}
+.member .btn{margin-top:12px}
+.member .fine{margin-top:9px;font-size:11px;color:#A3ADBB;text-align:center}
+
+.top5 li + li{border-top:1px solid #F4F6F9}
+.top5 button{
+  width:100%;display:flex;align-items:center;gap:9px;padding:9px 16px;
+  background:none;border:0;text-align:left;font-size:13px;color:#334155;
+}
+.top5 button:hover{background:#F8FAFC;color:#2B66F6}
+.top5 .no{flex:none;width:13px;font-size:12px;font-weight:800;color:#2B66F6}
+.top5 .kw{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top5 .arrow{flex:none;color:#C3CBD6;display:flex}
+.top5 button:hover .arrow{color:#2B66F6}
+
+.rule{display:flex;gap:8px;padding:9px 0;font-size:12px;color:#64748B;line-height:1.55}
+.rule + .rule{border-top:1px dashed #EEF1F5}
+.rule .n{
+  flex:none;width:18px;height:18px;border-radius:50%;background:#EEF4FF;color:#2B66F6;
+  font-size:10.5px;font-weight:800;display:grid;place-items:center;margin-top:1px;
+}
+.rule b{display:block;font-size:12.5px;font-weight:800;color:#1E293B;margin-bottom:1px}
+.card-foot{border-top:1px solid #F1F4F8;padding:10px 16px;text-align:center}
+.card-foot button{background:none;border:0;font-size:11.5px;color:#7B8794;display:inline-flex;align-items:center;gap:3px}
+.card-foot button:hover{color:#2B66F6}
+
+.info-list{padding:4px 0 8px}
+.info-list button{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 16px;background:none;border:0;font-size:12.5px;color:#4B5563;text-align:left;
+}
+.info-list button:hover{background:#F8FAFC;color:#2B66F6}
+.info-list .dot{color:#E5484D;font-weight:800;font-size:8px;margin-right:5px;vertical-align:1px}
+
+/* ============ footer ============ */
+.foot{background:#fff;border-top:1px solid #E5E7EB;padding:24px 0 32px}
+.foot-links{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;font-weight:700;color:#4B5563}
+.foot-links button{background:none;border:0;padding:0;font:inherit;color:inherit}
+.foot-links button:hover{color:#2B66F6}
+.foot-info{margin-top:12px;font-size:11.5px;color:#94A3B8;line-height:1.75}
+.foot-info b{color:#64748B;font-weight:700}
+
+/* ============ modal ============ */
+.layer{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px}
+.layer[hidden]{display:none}
+.layer-bg{position:absolute;inset:0;background:rgba(15,23,42,.46)}
+.modal{
+  position:relative;width:100%;max-width:600px;max-height:90vh;
+  display:flex;flex-direction:column;background:#fff;border-radius:8px;
+  box-shadow:0 18px 50px rgba(15,23,42,.24);overflow:hidden;
+}
+.modal.wide{max-width:750px}
+.modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px 24px 16px;border-bottom:1px solid #EEF1F5}
+.eyebrow{font-size:11.5px;font-weight:800;color:#2B66F6;letter-spacing:.1px}
+.modal-h h3{font-size:19px;font-weight:800;letter-spacing:-.6px;color:#1E293B;margin-top:3px}
+.modal-h .sub{font-size:12.5px;color:#7B8794;margin-top:5px;line-height:1.55}
+.x-btn{flex:none;width:32px;height:32px;border:0;border-radius:4px;background:none;color:#94A3B8;font-size:17px;line-height:1}
+.x-btn:hover{background:#F1F4F8;color:#475569}
+.modal-h,.modal-f{flex:none}
+.modal > form,
+.modal > #apply-wrap,
+.modal > #register-wrap{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+#apply-wrap > form,
+#register-wrap > form{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+#apply-wrap .confirm,
+#register-wrap .confirm{flex:1;overflow:auto}
+.modal-b{padding:20px 24px;overflow:auto;flex:1;min-height:0}
+.modal-f{display:flex;align-items:center;gap:8px;padding:14px 24px;border-top:1px solid #EEF1F5;background:#FBFCFE}
+.modal-f .note{margin-right:auto;font-size:11.5px;color:#94A3B8}
+body.modal-open{overflow:hidden}
+
+/* forms */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1 / -1}
+.field > label{font-size:12.5px;font-weight:700;color:#374151}
+.field > label em{font-style:normal;color:#2B66F6}
+.field input,.field select,.field textarea{
+  width:100%;height:40px;border:1px solid #CBD5E1;border-radius:4px;background:#fff;
+  padding:0 11px;outline:0;
+}
+.field textarea{height:auto;min-height:86px;padding:10px 11px;line-height:1.6;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#2B66F6;box-shadow:0 0 0 3px rgba(43,102,246,.12)}
+.field .hint{font-size:11.5px;color:#94A3B8}
+.field .err{display:none;font-size:11.5px;color:#E5484D}
+.field.has-error input,.field.has-error select,.field.has-error textarea{border-color:#E5484D;background:#FFFAFA}
+.field.has-error .err{display:block}
+.suffix{position:relative}
+.suffix input{padding-right:38px}
+.suffix > span{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:12px;color:#7B8794}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{
+  position:relative;display:flex;flex-direction:column;gap:2px;cursor:pointer;
+  border:1px solid #E5E7EB;border-radius:4px;padding:9px 11px;background:#fff;
+}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg .t{font-size:13px;font-weight:700;color:#334155}
+.seg .d{font-size:11.5px;color:#94A3B8;line-height:1.45}
+.seg label.is-checked{border-color:#2B66F6;background:#F5F9FF}
+.seg label.is-checked .t{color:#1B4FD8}
+
+/* detail */
+.d-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.d-title{font-size:20px;font-weight:800;letter-spacing:-.6px;color:#1E293B;line-height:1.38;margin-top:10px}
+.d-co{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:#64748B;margin-top:8px}
+.d-box{
+  display:flex;align-items:center;gap:16px;margin-top:16px;padding:14px 16px;
+  background:#F8FAFC;border:1px solid #EEF1F5;border-radius:4px;flex-wrap:wrap;
+}
+.d-box .k{display:block;font-size:11.5px;color:#7B8794}
+.d-box .v{font-size:18px;font-weight:800;color:#1E293B;letter-spacing:-.4px}
+.d-box .side{margin-left:auto;font-size:11.5px;color:#7B8794;text-align:right;line-height:1.6}
+.d-sec{margin-top:20px}
+.d-sec h4{
+  font-size:13.5px;font-weight:800;color:#1E293B;line-height:1.2;
+  padding-left:8px;border-left:3px solid #2B66F6;margin-bottom:8px;
+}
+.d-sec p{font-size:13.5px;color:#4B5563;line-height:1.72}
+.d-list li{position:relative;padding-left:11px;font-size:13px;color:#4B5563;line-height:1.75}
+.d-list li::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:#9DBCFB}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spec > div{border:1px solid #EEF1F5;background:#FBFCFE;border-radius:4px;padding:9px 11px}
+.spec .k{display:block;font-size:11px;color:#94A3B8}
+.spec .v{font-size:13px;font-weight:700;color:#334155}
+.notice{background:#F8FAFC;border:1px solid #EEF1F5;border-radius:4px;padding:12px 14px;font-size:12.5px;color:#64748B;line-height:1.65;margin-top:18px}
+.notice b{color:#334155}
+
+/* confirm */
+.confirm{text-align:center;padding:24px 24px 18px}
+.confirm .ico{
+  width:52px;height:52px;border-radius:50%;background:#E9F7F1;color:#0E8A5F;
+  display:grid;place-items:center;margin:0 auto 12px;font-size:23px;font-weight:800;
+}
+.confirm h3{font-size:18px;font-weight:800;color:#1E293B;letter-spacing:-.4px}
+.confirm p{font-size:13px;color:#64748B;line-height:1.65;margin-top:7px}
+.summary{margin-top:16px;border:1px solid #EEF1F5;border-radius:4px;text-align:left;overflow:hidden}
+.summary > div{display:flex;justify-content:space-between;gap:12px;padding:9px 13px;font-size:12.5px;border-bottom:1px solid #F4F6F9}
+.summary > div:last-child{border-bottom:0}
+.summary .k{color:#7B8794;flex:none}
+.summary .v{font-weight:700;color:#334155;text-align:right}
+.confirm-acts{display:flex;gap:8px;margin-top:16px}
+.confirm-acts .btn{flex:1}
+
+/* escrow steps */
+.step{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed #EEF1F5}
+.step:last-of-type{border-bottom:0}
+.step .no{
+  flex:none;width:24px;height:24px;border-radius:50%;background:#2B66F6;color:#fff;
+  font-size:11.5px;font-weight:800;display:grid;place-items:center;margin-top:1px;
+}
+.step h4{font-size:13.5px;font-weight:800;color:#1E293B}
+.step p{font-size:12.5px;color:#64748B;line-height:1.65;margin-top:3px}
+.step p b{color:#334155}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;z-index:200;max-width:90vw;
+  display:flex;align-items:center;gap:8px;padding:11px 18px;border-radius:4px;
+  background:#1E293B;color:#fff;font-size:13px;font-weight:600;
+  opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .2s,transform .2s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .t-ico{color:#6EE7B7;font-weight:800}
+
+/* ============ responsive ============ */
+@media (max-width:1180px){
+  .hd .wrap{gap:18px}
+  .spot-grid,.ai-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1080px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+}
+@media (max-width:900px){
+  .hd .wrap{height:auto;padding-top:14px;padding-bottom:14px;flex-wrap:wrap;gap:12px}
+  .search-area{order:3;flex-basis:100%;max-width:none}
+  .hd-acts{margin-left:auto}
+  .gnb .wrap{overflow-x:auto;scrollbar-width:none}
+  .gnb .wrap::-webkit-scrollbar{display:none}
+  .gnb button{padding:0 11px;font-size:14px;white-space:nowrap}
+  .gnb .stat{display:none}
+  .list-head{grid-template-columns:104px minmax(0,1fr) 90px 96px 112px}
+  .job-row{grid-template-columns:104px minmax(0,1fr) 90px 96px 112px}
+}
+@media (max-width:780px){
+  .util .wrap{justify-content:center}
+  .util li:nth-child(1),.util li:nth-child(2){display:none}
+  .layout{padding:16px 14px 48px}
+  .wrap{padding:0 14px}
+  .f-row{flex-direction:column;gap:8px}
+  .f-label{padding-top:0;width:auto}
+  .f-sort{margin-left:0;padding-top:0;width:100%;justify-content:space-between}
+  .list-head{display:none}
+  .job-row{grid-template-columns:1fr auto;gap:7px 10px;padding:14px}
+  .job-row .co{grid-column:1 / -1}
+  .job-row .rmain{grid-column:1 / -1}
+  .job-row .rpay{grid-column:1;text-align:left}
+  .job-row .rpay b{display:inline;margin-right:5px}
+  .job-row .rpay span{display:inline}
+  .job-row .rmeta{grid-column:2;text-align:right}
+  .job-row .racts{grid-column:1 / -1;flex-direction:row;margin-top:2px}
+  .job-row .racts .btn{flex:1}
+  .rtitle .link-title{font-size:14.5px}
+  .side{grid-template-columns:1fr}
+  .spot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .spot{min-height:176px;padding:12px}
+  .spot h3{font-size:14px;min-height:40px}
+  .ai-grid{grid-template-columns:1fr}
+  .modal-h{padding:16px 18px 13px}
+  .modal-b{padding:16px 18px}
+  .modal-f{padding:12px 18px;flex-wrap:wrap}
+  .modal-f .note{flex-basis:100%;margin:0 0 2px}
+  .form-grid{grid-template-columns:1fr}
+  .layer{padding:0;align-items:flex-end}
+  .modal{max-width:none;border-radius:10px 10px 0 0;max-height:94vh}
+  .spec{grid-template-columns:1fr}
+  .d-title{font-size:18px}
+  .confirm{padding:20px 18px 14px}
+}
+@media (max-width:430px){
+  .spot-grid{grid-template-columns:1fr}
+  .spot{min-height:0}
+  .brand b{font-size:25px}
+  .hd-acts .btn{padding:0 10px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= utility bar ================= -->
+<div class="util">
+  <div class="wrap">
+    <ul style="display:flex">
+      <li><button type="button" data-toast="고객센터는 평일 09:00~18:00 운영합니다. (데모)">고객센터</button></li>
+      <li><button type="button" data-open="modal-escrow">에스크로 안내</button></li>
+      <li><button type="button" data-open="modal-register">빌더(판매자) 센터</button></li>
+      <li><button type="button" data-toast="데모 화면입니다. 로그인 없이 둘러볼 수 있어요.">로그인</button></li>
+      <li><button type="button" class="strong" data-toast="데모 화면입니다. 회원가입은 열려 있지 않아요.">회원가입</button></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= header ================= -->
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="AIKOREA 홈">
+      <b><span class="ai">AI</span>KOREA</b>
+      <span>AI 구인·구직 포털</span>
+    </a>
+
+    <div class="search-area">
+      <form class="search-form" id="search-form" role="search" autocomplete="off">
+        <input id="q" type="search" placeholder="찾고 싶은 업무, AI 툴(n8n, CS봇, 엑셀) 검색" aria-label="AI 구함 공고 검색">
+        <button type="submit" aria-label="검색">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg>
+        </button>
+      </form>
+      <div class="hot">
+        <b>인기</b>
+        <button type="button" data-q="카드뉴스">인스타 카드뉴스</button>
+        <button type="button" data-q="스마트스토어">스마트스토어 CS</button>
+        <button type="button" data-q="세금계산서">세금계산서</button>
+        <button type="button" data-q="경쟁사 가격">경쟁사 가격</button>
+        <button type="button" data-q="쇼츠">쇼츠 자막</button>
+      </div>
+    </div>
+
+    <div class="hd-acts">
+      <button class="btn btn-md btn-blue" type="button" data-open="modal-post">AI 구인 공고 등록</button>
+      <button class="btn btn-md btn-line" type="button" data-open="modal-register">내 AI 등록</button>
+    </div>
+  </div>
+
+  <nav class="gnb" id="gnb" aria-label="주요 메뉴">
+    <div class="wrap">
+      <button type="button" class="on" data-nav="board">AI 구함 공고</button>
+      <button type="button" data-nav="agents">바로 쓰는 AI 툴</button>
+      <button type="button" data-nav="monthly">월 구독형</button>
+      <button type="button" data-nav="once">1회성 구축</button>
+      <button type="button" data-open="modal-escrow">안전정산·하자보수 안내</button>
+      <div class="stat"><span class="dot"></span><span id="gnb-stat">공고 8건 · 빌더 41명 활동 중</span></div>
+    </div>
+  </nav>
+</header>
+
+<!-- ================= main ================= -->
+<main class="layout" id="top">
+
+  <!-- left column -->
+  <div class="main-col">
+
+    <!-- filters -->
+    <div class="filters" id="filters">
+      <div class="f-row">
+        <span class="f-label">직무</span>
+        <div class="chips" id="cat-chips" role="group" aria-label="직무 카테고리">
+          <button class="chip" type="button" data-cat="전체" aria-pressed="true">전체 <span class="cnt" data-count="전체"></span></button>
+          <button class="chip" type="button" data-cat="마케팅·콘텐츠" aria-pressed="false">마케팅·콘텐츠 <span class="cnt" data-count="마케팅·콘텐츠"></span></button>
+          <button class="chip" type="button" data-cat="엑셀·정산" aria-pressed="false">엑셀·정산 <span class="cnt" data-count="엑셀·정산"></span></button>
+          <button class="chip" type="button" data-cat="CS·예약" aria-pressed="false">CS·예약 <span class="cnt" data-count="CS·예약"></span></button>
+          <button class="chip" type="button" data-cat="데이터·리서치" aria-pressed="false">데이터·리서치 <span class="cnt" data-count="데이터·리서치"></span></button>
+        </div>
+      </div>
+      <div class="f-row">
+        <span class="f-label">과금형태</span>
+        <div class="chips" id="pay-chips" role="group" aria-label="과금 형태">
+          <button class="chip" type="button" data-pay="all" aria-pressed="true">전체</button>
+          <button class="chip" type="button" data-pay="monthly" aria-pressed="false">월 구독</button>
+          <button class="chip" type="button" data-pay="once" aria-pressed="false">1회성 구축</button>
+        </div>
+      </div>
+      <div class="f-row">
+        <span class="f-label">정렬</span>
+        <div class="f-sort">
+          <select id="sort" aria-label="정렬 방식">
+            <option value="latest">최신순</option>
+            <option value="budget">예산 높은순</option>
+            <option value="applicants">지원자 적은순</option>
+          </select>
+          <span class="f-total">검색 결과 <b id="result-count">8</b>건</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- spotlight -->
+    <section class="sec" id="board">
+      <div class="sec-head">
+        <h2>주목할 만한 AI 구함 공고</h2>
+        <span class="desc">마감이 가까운 순서로 모았습니다</span>
+        <button class="more" type="button" data-scroll="#job-list">
+          전체 공고 보기
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+
+      <div class="spot-grid" id="spot-grid">
+        <!-- static fallback -->
+        <article class="spot">
+          <div class="spot-co">(주)하루브랜드 · 마케팅 대행</div>
+          <h3><button class="link-title" type="button" data-job="j1">인스타 카드뉴스 매일 자동 발행해 주실 AI 구합니다</button></h3>
+          <div class="spot-tags"><span class="tag">카드뉴스</span><span class="tag">n8n</span><span class="tag">Canva</span></div>
+          <div class="spot-pay">월 35만원<span>월 구독</span></div>
+          <div class="spot-foot"><span class="dday">마감 D-5</span><span>지원 6건</span><button class="btn btn-sm btn-blue-line" type="button" data-apply="j1">즉시지원</button></div>
+        </article>
+        <article class="spot">
+          <div class="spot-co">스마트스토어 오후세시 · 온라인 쇼핑몰</div>
+          <h3><button class="link-title" type="button" data-job="j2">스마트스토어 반복 문의 자동응답 (하루 80건 처리)</button></h3>
+          <div class="spot-tags"><span class="tag">채널톡</span><span class="tag">카카오</span><span class="tag">CS</span></div>
+          <div class="spot-pay">월 29만원<span>월 구독</span></div>
+          <div class="spot-foot"><span class="dday">마감 D-3</span><span>지원 9건</span><button class="btn btn-sm btn-blue-line" type="button" data-apply="j2">즉시지원</button></div>
+        </article>
+        <article class="spot">
+          <div class="spot-co">(주)한결푸드 · 식자재 유통</div>
+          <h3><button class="link-title" type="button" data-job="j3">거래처 세금계산서 수집·월말 정산 자동화</button></h3>
+          <div class="spot-tags"><span class="tag">Python</span><span class="tag">홈택스</span><span class="tag">엑셀</span></div>
+          <div class="spot-pay">1회성 180만원<span>총액 결제</span></div>
+          <div class="spot-foot"><span class="dday">마감 D-7</span><span>지원 3건</span><button class="btn btn-sm btn-blue-line" type="button" data-apply="j3">즉시지원</button></div>
+        </article>
+        <article class="spot">
+          <div class="spot-co">(주)바른생활 · 생활용품 브랜드</div>
+          <h3><button class="link-title" type="button" data-job="j4">경쟁사 가격 매일 수집해서 슬랙으로 받기</button></h3>
+          <div class="spot-tags"><span class="tag">크롤링</span><span class="tag">Slack</span><span class="tag">시트</span></div>
+          <div class="spot-pay">월 25만원<span>월 구독</span></div>
+          <div class="spot-foot"><span class="dday">마감 D-4</span><span>지원 5건</span><button class="btn btn-sm btn-blue-line" type="button" data-apply="j4">즉시지원</button></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- live list -->
+    <section class="sec" id="list-sec">
+      <div class="sec-head">
+        <h2>실시간 AI 구함</h2>
+        <span class="cnt" id="board-count">총 8건</span>
+        <span class="desc">신규 등록 순 · 지원은 무료</span>
+        <button class="more" type="button" data-open="modal-post">공고 등록</button>
+      </div>
+
+      <div class="list-box">
+        <div class="list-head">
+          <span>의뢰처</span>
+          <span>공고 제목 · 필요 툴</span>
+          <span>예산</span>
+          <span>납기 · 마감 · 지원</span>
+          <span></span>
+        </div>
+
+        <ul id="job-list">
+          <!-- static fallback -->
+          <li class="job-row">
+            <div class="co"><span class="co-name">(주)하루브랜드</span><span class="co-sub">마케팅 대행</span></div>
+            <div class="rmain">
+              <div class="rtitle"><button class="link-title" type="button" data-job="j1">인스타 카드뉴스 매일 자동 발행해 주실 AI 구합니다</button></div>
+              <div class="rtags"><span class="tag">카드뉴스</span><span class="tag">n8n</span><span class="tag">Canva</span><span class="tag tag-cat">마케팅·콘텐츠</span></div>
+              <div class="rsub">하루 1회 · 5장</div>
+            </div>
+            <div class="rpay"><b>월 35만원</b><span>월 구독</span></div>
+            <div class="rmeta"><span class="term">납기 5일 이내</span><span class="dday">D-5</span><span>지원 6건</span></div>
+            <div class="racts"><button class="btn btn-sm btn-line" type="button" data-job="j1">상세보기</button><button class="btn btn-sm btn-blue" type="button" data-apply="j1">지원하기</button></div>
+          </li>
+          <li class="job-row">
+            <div class="co"><span class="co-name">스마트스토어 오후세시</span><span class="co-sub">온라인 쇼핑몰</span></div>
+            <div class="rmain">
+              <div class="rtitle"><button class="link-title" type="button" data-job="j2">스마트스토어 반복 문의 자동응답 (하루 80건 처리)</button></div>
+              <div class="rtags"><span class="tag">채널톡</span><span class="tag">카카오</span><span class="tag">CS</span><span class="tag tag-cat">CS·예약</span></div>
+              <div class="rsub">하루 80건</div>
+            </div>
+            <div class="rpay"><b>월 29만원</b><span>월 구독</span></div>
+            <div class="rmeta"><span class="term">납기 3일 이내</span><span class="dday">D-3</span><span>지원 9건</span></div>
+            <div class="racts"><button class="btn btn-sm btn-line" type="button" data-job="j2">상세보기</button><button class="btn btn-sm btn-blue" type="button" data-apply="j2">지원하기</button></div>
+          </li>
+          <li class="job-row">
+            <div class="co"><span class="co-name">(주)한결푸드</span><span class="co-sub">식자재 유통</span></div>
+            <div class="rmain">
+              <div class="rtitle"><button class="link-title" type="button" data-job="j3">거래처 세금계산서 수집·월말 정산 자동화</button></div>
+              <div class="rtags"><span class="tag">Python</span><span class="tag">홈택스</span><span class="tag">엑셀</span><span class="tag tag-cat">엑셀·정산</span></div>
+              <div class="rsub">월 1회 · 40개 거래처</div>
+            </div>
+            <div class="rpay"><b>1회성 180만원</b><span>총액 결제</span></div>
+            <div class="rmeta"><span class="term">납기 1주 이내</span><span class="dday">D-7</span><span>지원 3건</span></div>
+            <div class="racts"><button class="btn btn-sm btn-line" type="button" data-job="j3">상세보기</button><button class="btn btn-sm btn-blue" type="button" data-apply="j3">지원하기</button></div>
+          </li>
+          <li class="job-row">
+            <div class="co"><span class="co-name">(주)바른생활</span><span class="co-sub">생활용품 브랜드</span></div>
+            <div class="rmain">
+              <div class="rtitle"><button class="link-title" type="button" data-job="j4">경쟁사 가격 매일 수집해서 슬랙으로 받기</button></div>
+              <div class="rtags"><span class="tag">크롤링</span><span class="tag">Slack</span><span class="tag">시트</span><span class="tag tag-cat">데이터·리서치</span></div>
+              <div class="rsub">하루 1회 · 5개 상품</div>
+            </div>
+            <div class="rpay"><b>월 25만원</b><span>월 구독</span></div>
+            <div class="rmeta"><span class="term">납기 2일 이내</span><span class="dday">D-4</span><span>지원 5건</span></div>
+            <div class="racts"><button class="btn btn-sm btn-line" type="button" data-job="j4">상세보기</button><button class="btn btn-sm btn-blue" type="button" data-apply="j4">지원하기</button></div>
+          </li>
+          <li class="job-row">
+            <div class="co"><span class="co-name">개인 의뢰 · 김**</span><span class="co-sub">상가 임대</span></div>
+            <div class="rmain">
+              <div class="rtitle"><button class="link-title" type="button" data-job="j5">상가 임대 매물 조건 모니터링 봇</button></div>
+              <div class="rtags"><span class="tag">네이버부동산</span><span class="tag">중복제거</span><span class="tag">카카오톡</span><span class="tag tag-cat">데이터·리서치</span></div>
+              <div class="rsub">하루 2회</div>
+            </div>
+            <div class="rpay"><b>1회성 90만원</b><span>총액 결제</span></div>
+            <div class="rmeta"><span class="term">납기 4일 이내</span><span class="dday">D-6</span><span>지원 2건</span></div>
+            <div class="racts"><button class="btn btn-sm btn-line" type="button" data-job="j5">상세보기</button><button class="btn btn-sm btn-blue" type="button" data-apply="j5">지원하기</button></div>
+          </li>
+          <li class="job-row">
+            <div class="co"><span class="co-name">유튜브 채널 주말농장</span><span class="co-sub">1인 미디어</span></div>
+            <div class="rmain">
+              <div class="rtitle"><button class="link-title" type="button" data-job="j6">롱폼 영상 → 쇼츠 5개 컷편집·자막 자동화</button></div>
+              <div class="rtags"><span class="tag">Whisper</span><span class="tag">FFmpeg</span><span class="tag">자막</span><span class="tag tag-cat">마케팅·콘텐츠</span></div>
+              <div class="rsub">주 1회 · 쇼츠 5개</div>
+            </div>
+            <div class="rpay"><b>1회성 120만원</b><span>총액 결제</span></div>
+            <div class="rmeta"><span class="term">납기 6일 이내</span><span class="dday">D-8</span><span>지원 7건</span></div>
+            <div class="racts"><button class="btn btn-sm btn-line" type="button" data-job="j6">상세보기</button><button class="btn btn-sm btn-blue" type="button" data-apply="j6">지원하기</button></div>
+          </li>
+          <li class="job-row">
+            <div class="co"><span class="co-name">미소한의원</span><span class="co-sub">의원·병원</span></div>
+            <div class="rmain">
+              <div class="rtitle"><button class="link-title" type="button" data-job="j7">지점 예약 문의 카카오톡 자동응답 (3개 지점)</button><span class="tag tag-hot">인기</span></div>
+              <div class="rtags"><span class="tag">카카오톡</span><span class="tag">예약</span><span class="tag">FAQ</span><span class="tag tag-cat">CS·예약</span></div>
+              <div class="rsub">하루 60건 · 3개 지점</div>
+            </div>
+            <div class="rpay"><b>월 22만원</b><span>월 구독</span></div>
+            <div class="rmeta"><span class="term">납기 4일 이내</span><span class="dday">D-2</span><span>지원 11건</span></div>
+            <div class="racts"><button class="btn btn-sm btn-line" type="button" data-job="j7">상세보기</button><button class="btn btn-sm btn-blue" type="button" data-apply="j7">지원하기</button></div>
+          </li>
+          <li class="job-row">
+            <div class="co"><span class="co-name">(주)에이블컴퍼니</span><span class="co-sub">광고 대행</span></div>
+            <div class="rmain">
+              <div class="rtitle"><button class="link-title" type="button" data-job="j8">광고비 정산 시트 매월 자동 생성 (플랫폼 3곳)</button></div>
+              <div class="rtags"><span class="tag">메타</span><span class="tag">구글</span><span class="tag">시트</span><span class="tag tag-cat">엑셀·정산</span></div>
+              <div class="rsub">월 1회 · 계정 12개</div>
+            </div>
+            <div class="rpay"><b>1회성 65만원</b><span>총액 결제</span></div>
+            <div class="rmeta"><span class="term">납기 2주 이내</span><span class="dday">D-9</span><span>지원 4건</span></div>
+            <div class="racts"><button class="btn btn-sm btn-line" type="button" data-job="j8">상세보기</button><button class="btn btn-sm btn-blue" type="button" data-apply="j8">지원하기</button></div>
+          </li>
+        </ul>
+
+        <div class="empty" id="empty" hidden>
+          <b>조건에 맞는 공고가 없습니다</b>
+          검색어나 필터를 바꿔서 다시 찾아보세요.
+          <div><button class="btn btn-sm btn-line" type="button" id="reset-filters">필터 초기화</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- agents -->
+    <section class="sec" id="agents">
+      <div class="sec-head">
+        <h2>바로 채용 가능한 검증 AI</h2>
+        <span class="desc">데모 링크를 직접 실행해 확인한 AI만 올라옵니다</span>
+        <button class="more" type="button" data-open="modal-register">
+          내 AI 등록
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+
+      <div class="ai-grid" id="agent-grid">
+        <!-- static fallback -->
+        <article class="ai-card">
+          <div class="ai-top"><span class="ai-logo">카드</span><span class="ai-verified">검증</span></div>
+          <h3>카드뉴스봇 3.0</h3>
+          <div class="ai-builder">김도현 · 노코드 빌더</div>
+          <p class="ai-desc">브랜드 톤을 학습해 매일 5장 카드뉴스를 만들고 인스타그램 예약 발행까지 처리합니다.</p>
+          <div class="ai-tags"><span class="tag">n8n</span><span class="tag">GPT</span><span class="tag">Canva</span></div>
+          <div class="ai-price">월 19만원 <span>+ 세팅 49만원</span></div>
+          <div class="ai-meta">평점 4.9 (42) · 도입 23곳 · 셋업 3일</div>
+          <div class="ai-acts"><button class="btn btn-sm btn-line" type="button" data-agent="a1">상세보기</button><button class="btn btn-sm btn-blue-line" type="button" data-agent-inquire="a1">도입 문의</button></div>
+        </article>
+        <article class="ai-card">
+          <div class="ai-top"><span class="ai-logo">CS</span><span class="ai-verified">검증</span></div>
+          <h3>CS지킴이</h3>
+          <div class="ai-builder">박서연 · 챗봇 기획</div>
+          <p class="ai-desc">FAQ를 학습해 문의 답변 초안을 만들고, 확신이 낮은 문의만 사람에게 넘깁니다.</p>
+          <div class="ai-tags"><span class="tag">채널톡</span><span class="tag">카카오</span><span class="tag">RAG</span></div>
+          <div class="ai-price">월 15만원 <span>세팅비 0원</span></div>
+          <div class="ai-meta">평점 4.8 (67) · 도입 41곳 · 셋업 2일</div>
+          <div class="ai-acts"><button class="btn btn-sm btn-line" type="button" data-agent="a2">상세보기</button><button class="btn btn-sm btn-blue-line" type="button" data-agent-inquire="a2">도입 문의</button></div>
+        </article>
+        <article class="ai-card">
+          <div class="ai-top"><span class="ai-logo">정산</span><span class="ai-verified">검증</span></div>
+          <h3>정산도사</h3>
+          <div class="ai-builder">이재훈 · 백엔드 개발</div>
+          <p class="ai-desc">세금계산서 수집부터 금액 검증, 월말 정산 엑셀 생성까지 자동으로 돌립니다.</p>
+          <div class="ai-tags"><span class="tag">Python</span><span class="tag">홈택스</span><span class="tag">Excel</span></div>
+          <div class="ai-price">월 9만원 <span>+ 세팅 120만원</span></div>
+          <div class="ai-meta">평점 4.7 (28) · 도입 17곳 · 셋업 5일</div>
+          <div class="ai-acts"><button class="btn btn-sm btn-line" type="button" data-agent="a3">상세보기</button><button class="btn btn-sm btn-blue-line" type="button" data-agent-inquire="a3">도입 문의</button></div>
+        </article>
+        <article class="ai-card">
+          <div class="ai-top"><span class="ai-logo">리서치</span><span class="ai-verified">검증</span></div>
+          <h3>리서치헌터</h3>
+          <div class="ai-builder">최민지 · 데이터 엔지니어</div>
+          <p class="ai-desc">경쟁사 가격·재고·리뷰를 매일 수집해 슬랙으로 요약 리포트를 보냅니다.</p>
+          <div class="ai-tags"><span class="tag">크롤링</span><span class="tag">Slack</span><span class="tag">Sheets</span></div>
+          <div class="ai-price">월 29만원 <span>세팅비 0원</span></div>
+          <div class="ai-meta">평점 4.9 (35) · 도입 19곳 · 셋업 3일</div>
+          <div class="ai-acts"><button class="btn btn-sm btn-line" type="button" data-agent="a4">상세보기</button><button class="btn btn-sm btn-blue-line" type="button" data-agent-inquire="a4">도입 문의</button></div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- sidebar -->
+  <aside class="side" aria-label="사이드 메뉴">
+    <!-- member / quick -->
+    <div class="card">
+      <div class="tabs" id="side-tabs" role="tablist">
+        <button type="button" class="on" data-tab="client" role="tab" aria-selected="true">의뢰인(AI 구함)</button>
+        <button type="button" data-tab="builder" role="tab" aria-selected="false">빌더(AI 지원)</button>
+      </div>
+      <div class="member" id="member-box">
+        <p>지금 필요한 <b>업무를 자동화할 AI</b>를 찾고 있나요?<br>공고를 올리면 검증된 빌더가 지원합니다.</p>
+        <button class="btn btn-lg btn-blue btn-full" type="button" data-open="modal-post">AI 구인 공고 올리기</button>
+        <button class="btn btn-lg btn-line btn-full" type="button" data-open="modal-register" style="margin-top:6px">내 AI 툴 등록하기</button>
+        <div class="fine">등록 무료 · 결제는 빌더 선택 후</div>
+      </div>
+    </div>
+
+    <!-- top5 -->
+    <div class="card">
+      <div class="card-h">
+        <h3>실시간 많이 찾는 AI 업무 TOP 5</h3>
+        <span class="live"><i></i>LIVE</span>
+      </div>
+      <ul class="top5" style="margin-top:8px;padding-bottom:4px">
+        <li><button type="button" data-q="카드뉴스"><span class="no">1</span><span class="kw">인스타 카드뉴스</span><span class="arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg></span></button></li>
+        <li><button type="button" data-q="스마트스토어"><span class="no">2</span><span class="kw">스마트스토어 CS</span><span class="arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg></span></button></li>
+        <li><button type="button" data-q="세금계산서"><span class="no">3</span><span class="kw">세금계산서 정산</span><span class="arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg></span></button></li>
+        <li><button type="button" data-q="경쟁사 가격"><span class="no">4</span><span class="kw">경쟁사 가격수집</span><span class="arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg></span></button></li>
+        <li><button type="button" data-q="쇼츠"><span class="no">5</span><span class="kw">쇼츠 자막편집</span><span class="arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg></span></button></li>
+      </ul>
+    </div>
+
+    <!-- safety rules -->
+    <div class="card">
+      <div class="card-h"><h3>안전거래·하자보수 룰</h3></div>
+      <div class="card-b" style="padding-top:8px">
+        <div class="rule">
+          <span class="n">1</span>
+          <div><b>클라우드 실행 우선</b>내 PC를 켜 둬야 도는 자동화는 받지 않습니다. 클라우드에서 24시간 도는 구성만 등록합니다.</div>
+        </div>
+        <div class="rule">
+          <span class="n">2</span>
+          <div><b>3일 검수 + 보증금 20%</b>납품 후 3일 동안 실제 업무로 검수하고, 결제금의 20%는 하자보수 보증금으로 홀드합니다.</div>
+        </div>
+        <div class="rule">
+          <span class="n">3</span>
+          <div><b>48시간 미응답 시 일할 환불</b>빌더가 48시간 넘게 응답이 없으면 남은 기간을 일할 계산해 돌려드립니다.</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <button type="button" data-open="modal-escrow">정산·하자보수 전체 안내 보기
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- notice -->
+    <div class="card">
+      <div class="card-h" style="padding-bottom:6px"><h3>이용 안내</h3></div>
+      <div class="info-list">
+        <button type="button" data-open="modal-escrow"><span><span class="dot">●</span>에스크로 보관·정산 절차</span></button>
+        <button type="button" data-open="modal-escrow"><span><span class="dot">●</span>하자보수 기준과 보증금</span></button>
+        <button type="button" data-open="modal-register"><span><span class="dot">●</span>빌더 등록·검증 기준</span></button>
+        <button type="button" data-toast="데모 화면입니다. 실제 결제·계약은 이뤄지지 않습니다."><span><span class="dot" style="color:#94A3B8">●</span>데모 이용 안내</span></button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- ================= footer ================= -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <button type="button" data-toast="데모 화면입니다.">회사소개</button>
+      <button type="button" data-toast="데모 화면입니다.">이용약관</button>
+      <button type="button" class="strong" data-toast="데모 화면입니다." style="color:#1E293B">개인정보처리방침</button>
+      <button type="button" data-open="modal-escrow">에스크로 안내</button>
+      <button type="button" data-toast="고객센터는 평일 09:00~18:00 운영합니다. (데모)">고객센터</button>
+      <button type="button" id="demo-reset" style="color:#94A3B8;font-weight:400">데모 데이터 초기화</button>
+    </div>
+    <div class="foot-info">
+      <b>AIKOREA</b> · AI 구인·구직 포털 (데모 화면)<br>
+      서울특별시 강남구 테헤란로 000 · 대표 02-0000-0000 · 사업자등록번호 000-00-00000<br>
+      이 화면은 서비스 소개용 데모입니다. 실제 결제·계약·정산은 이뤄지지 않으며, 등록한 공고는 이 브라우저에만 저장됩니다.
+    </div>
+  </div>
+</footer>
+
+<!-- ================= modal: post ================= -->
+<div class="layer" id="modal-post" hidden>
+  <div class="layer-bg" data-close></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="post-title">
+    <div class="modal-h">
+      <div>
+        <p class="eyebrow">의뢰인 · 공고 등록</p>
+        <h3 id="post-title">AI 구인 공고 올리기</h3>
+        <p class="sub">1분이면 끝납니다. 등록 후 평균 5명의 AI 빌더가 지원합니다.</p>
+      </div>
+      <button class="x-btn" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <form id="post-form" novalidate>
+      <div class="modal-b">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="p-title">업무 제목 <em>*</em></label>
+            <input id="p-title" name="title" type="text" maxlength="60" placeholder="예: 인스타 카드뉴스 매일 자동 발행" data-required>
+            <p class="err">업무 제목을 입력해 주세요.</p>
+          </div>
+
+          <div class="field">
+            <label for="p-company">의뢰처(회사·상호) <em>*</em></label>
+            <input id="p-company" name="company" type="text" maxlength="30" placeholder="예: (주)하루브랜드" data-required>
+            <p class="err">의뢰처를 입력해 주세요.</p>
+          </div>
+
+          <div class="field">
+            <label for="p-industry">업종</label>
+            <input id="p-industry" name="industry" type="text" maxlength="20" placeholder="예: 마케팅 대행">
+          </div>
+
+          <div class="field">
+            <label for="p-cat">직무 카테고리 <em>*</em></label>
+            <select id="p-cat" name="cat" data-required>
+              <option value="">선택해 주세요</option>
+              <option value="마케팅·콘텐츠">마케팅·콘텐츠</option>
+              <option value="엑셀·정산">엑셀·정산</option>
+              <option value="CS·예약">CS·예약</option>
+              <option value="데이터·리서치">데이터·리서치</option>
+            </select>
+            <p class="err">카테고리를 선택해 주세요.</p>
+          </div>
+
+          <div class="field">
+            <label for="p-budget">예산 <em>*</em></label>
+            <div class="suffix">
+              <input id="p-budget" name="budget" type="number" min="1" step="1" inputmode="numeric" placeholder="35" data-required>
+              <span>만원</span>
+            </div>
+            <p class="hint" id="budget-hint">1회성은 총액, 월 구독은 월 금액으로 적어 주세요.</p>
+            <p class="err">예산을 숫자로 입력해 주세요.</p>
+          </div>
+
+          <div class="field full">
+            <label>과금 방식 <em>*</em></label>
+            <div class="seg" id="post-seg">
+              <label class="is-checked">
+                <input type="radio" name="pay" value="monthly" checked>
+                <span class="t">월 구독</span>
+                <span class="d">매달 운영·수정 포함 · 월 결제</span>
+              </label>
+              <label>
+                <input type="radio" name="pay" value="once">
+                <span class="t">1회성 구축</span>
+                <span class="d">한 번 만들고 내 소유 · 총액 결제</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="p-volume">하루 처리량</label>
+            <input id="p-volume" name="volume" type="text" maxlength="40" placeholder="예: 하루 50건">
+            <p class="hint">건수·주기까지 적으면 견적이 정확해집니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="p-term">희망 납기</label>
+            <select id="p-term" name="term">
+              <option>3일 이내</option>
+              <option selected>1주 이내</option>
+              <option>2주 이내</option>
+              <option>일정 협의</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="p-desc">상세 설명 <em>*</em></label>
+            <textarea id="p-desc" name="desc" maxlength="600" placeholder="지금 어떤 업무를 사람이 하고 있고, 어디까지 자동화하고 싶은지 적어 주세요." data-required></textarea>
+            <p class="err">상세 설명을 입력해 주세요.</p>
+          </div>
+
+          <div class="field full">
+            <label for="p-deliverables">원하는 결과물</label>
+            <textarea id="p-deliverables" name="deliverables" maxlength="400" placeholder="한 줄에 하나씩 적어 주세요.&#10;예: 매일 5장 카드뉴스 이미지&#10;예: 인스타 예약 발행 자동화"></textarea>
+            <p class="hint">줄바꿈으로 구분하면 지원 빌더가 그대로 보고 견적을 냅니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="p-tools">사용 중인 툴</label>
+            <input id="p-tools" name="tools" type="text" maxlength="40" placeholder="예: n8n, 채널톡, 엑셀">
+          </div>
+
+          <div class="field">
+            <label for="p-email">연락 이메일 <em>*</em></label>
+            <input id="p-email" name="email" type="email" maxlength="60" placeholder="you@company.com" data-required>
+            <p class="err">연락받을 이메일을 입력해 주세요.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-f">
+        <span class="note">등록 무료 · 결제는 빌더 선택 후</span>
+        <button class="btn btn-md btn-ghost" type="button" data-close>취소</button>
+        <button class="btn btn-md btn-blue" type="submit">공고 등록하기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= modal: job detail ================= -->
+<div class="layer" id="modal-job" hidden>
+  <div class="layer-bg" data-close></div>
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="job-detail-title">
+    <div class="modal-h">
+      <div>
+        <p class="eyebrow">AI 구함 · 공고 상세</p>
+        <h3 id="job-detail-title">공고 상세</h3>
+      </div>
+      <button class="x-btn" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-b" id="job-detail-body"></div>
+    <div class="modal-f">
+      <span class="note" id="job-detail-note">에스크로 보관 · 3일 검수 후 정산</span>
+      <button class="btn btn-md btn-ghost" type="button" data-close>닫기</button>
+      <button class="btn btn-md btn-blue" type="button" id="job-apply-btn">이 공고에 지원하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= modal: apply ================= -->
+<div class="layer" id="modal-apply" hidden>
+  <div class="layer-bg" data-close></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="apply-title">
+    <div class="modal-h">
+      <div>
+        <p class="eyebrow">AI 빌더 · 지원</p>
+        <h3 id="apply-title">내 AI로 지원하기</h3>
+        <p class="sub" id="apply-target">지원 대상 공고</p>
+      </div>
+      <button class="x-btn" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div id="apply-wrap">
+      <form id="apply-form" novalidate>
+        <div class="modal-b">
+          <div class="form-grid">
+            <div class="field">
+              <label for="a-name">AI 이름 <em>*</em></label>
+              <input id="a-name" name="name" type="text" maxlength="40" placeholder="예: 카드뉴스봇 3.0" data-required>
+              <p class="err">AI 이름을 입력해 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="a-builder">빌더명 <em>*</em></label>
+              <input id="a-builder" name="builder" type="text" maxlength="30" placeholder="예: 김도현" data-required>
+              <p class="err">빌더명을 입력해 주세요.</p>
+            </div>
+            <div class="field full">
+              <label for="a-link">데모 / n8n / 웹훅 링크 <em>*</em></label>
+              <input id="a-link" name="link" type="url" maxlength="120" placeholder="https://" data-required>
+              <p class="hint">의뢰인이 직접 돌려볼 수 있는 링크여야 선정이 빨라집니다.</p>
+              <p class="err">데모 링크를 입력해 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="a-price">희망 가격 <em>*</em></label>
+              <div class="suffix">
+                <input id="a-price" name="price" type="number" min="1" step="1" inputmode="numeric" placeholder="35" data-required>
+                <span>만원</span>
+              </div>
+              <p class="err">희망 가격을 입력해 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="a-pay">과금 방식 <em>*</em></label>
+              <select id="a-pay" name="pay" data-required>
+                <option value="monthly">월 구독</option>
+                <option value="once">1회성 구축</option>
+              </select>
+              <p class="err">과금 방식을 선택해 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="a-setup">셋업 기간</label>
+              <select id="a-setup" name="setup">
+                <option>2일</option>
+                <option selected>3일</option>
+                <option>5일</option>
+                <option>1주</option>
+                <option>2주</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="a-as">A/S 조건 <em>*</em></label>
+              <select id="a-as" name="as" data-required>
+                <option>30일 무상 수정</option>
+                <option selected>구독 기간 내 무제한 수정</option>
+                <option>6개월 하자보수</option>
+                <option>별도 협의</option>
+              </select>
+              <p class="err">A/S 조건을 선택해 주세요.</p>
+            </div>
+            <div class="field full">
+              <label for="a-note">제안 한 줄</label>
+              <textarea id="a-note" name="note" maxlength="300" placeholder="이 업무를 어떤 방식으로 자동화할지, 비슷한 구축 사례가 있다면 함께 적어 주세요."></textarea>
+            </div>
+            <div class="field full">
+              <label for="a-email">연락 이메일 <em>*</em></label>
+              <input id="a-email" name="email" type="email" maxlength="60" placeholder="builder@example.com" data-required>
+              <p class="err">연락받을 이메일을 입력해 주세요.</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-f">
+          <span class="note">지원 무료 · 선정되면 에스크로 안내</span>
+          <button class="btn btn-md btn-ghost" type="button" data-close>취소</button>
+          <button class="btn btn-md btn-blue" type="submit">지원 보내기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ================= modal: register ================= -->
+<div class="layer" id="modal-register" hidden>
+  <div class="layer-bg" data-close></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="register-title">
+    <div class="modal-h">
+      <div>
+        <p class="eyebrow">AI 빌더</p>
+        <h3 id="register-title">내 AI 등록하기</h3>
+        <p class="sub">등록비 무료. 검증 통과 후 '바로 채용 가능한 검증 AI'에 노출됩니다.</p>
+      </div>
+      <button class="x-btn" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div id="register-wrap">
+      <form id="register-form" novalidate>
+        <div class="modal-b">
+          <div class="form-grid">
+            <div class="field">
+              <label for="r-name">AI 이름 <em>*</em></label>
+              <input id="r-name" name="name" type="text" maxlength="40" placeholder="예: 정산도사" data-required>
+              <p class="err">AI 이름을 입력해 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="r-builder">빌더명 <em>*</em></label>
+              <input id="r-builder" name="builder" type="text" maxlength="30" placeholder="예: 이재훈" data-required>
+              <p class="err">빌더명을 입력해 주세요.</p>
+            </div>
+            <div class="field full">
+              <label for="r-desc">한 줄 소개 <em>*</em></label>
+              <input id="r-desc" name="desc" type="text" maxlength="120" placeholder="예: 홈택스·엑셀 정산표를 매달 자동으로 만들어 줍니다" data-required>
+              <p class="err">한 줄 소개를 입력해 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="r-cat">카테고리 <em>*</em></label>
+              <select id="r-cat" name="cat" data-required>
+                <option value="">선택해 주세요</option>
+                <option value="마케팅·콘텐츠">마케팅·콘텐츠</option>
+                <option value="엑셀·정산">엑셀·정산</option>
+                <option value="CS·예약">CS·예약</option>
+                <option value="데이터·리서치">데이터·리서치</option>
+              </select>
+              <p class="err">카테고리를 선택해 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="r-pay">과금 방식 <em>*</em></label>
+              <select id="r-pay" name="pay" data-required>
+                <option value="monthly">월 구독</option>
+                <option value="once">1회성 구축</option>
+              </select>
+              <p class="err">과금 방식을 선택해 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="r-price">가격 <em>*</em></label>
+              <div class="suffix">
+                <input id="r-price" name="price" type="number" min="1" step="1" inputmode="numeric" placeholder="19" data-required>
+                <span>만원</span>
+              </div>
+              <p class="hint">월 구독이면 월 금액, 1회성이면 총액 기준입니다.</p>
+              <p class="err">가격을 입력해 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="r-setup">평균 셋업 기간</label>
+              <select id="r-setup" name="setup">
+                <option>1일</option>
+                <option selected>3일</option>
+                <option>5일</option>
+                <option>1주</option>
+                <option>2주</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="r-link">데모 / n8n / 웹훅 링크 <em>*</em></label>
+              <input id="r-link" name="link" type="url" maxlength="120" placeholder="https://" data-required>
+              <p class="hint">검증 시 이 링크로 직접 실행해 확인합니다.</p>
+              <p class="err">데모 링크를 입력해 주세요.</p>
+            </div>
+            <div class="field full">
+              <label for="r-as">A/S 조건 <em>*</em></label>
+              <select id="r-as" name="as" data-required>
+                <option>30일 무상 수정</option>
+                <option selected>구독 기간 내 무제한 수정</option>
+                <option>6개월 하자보수</option>
+                <option>별도 협의</option>
+              </select>
+              <p class="err">A/S 조건을 선택해 주세요.</p>
+            </div>
+            <div class="field full">
+              <label for="r-email">연락 이메일 <em>*</em></label>
+              <input id="r-email" name="email" type="email" maxlength="60" placeholder="builder@example.com" data-required>
+              <p class="err">연락받을 이메일을 입력해 주세요.</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-f">
+          <span class="note">등록비 0원 · 수수료는 정산 시 10~15%</span>
+          <button class="btn btn-md btn-ghost" type="button" data-close>취소</button>
+          <button class="btn btn-md btn-blue" type="submit">검증 신청하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ================= modal: agent detail ================= -->
+<div class="layer" id="modal-agent" hidden>
+  <div class="layer-bg" data-close></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="agent-modal-title">
+    <div class="modal-h">
+      <div>
+        <p class="eyebrow">검증된 AI</p>
+        <h3 id="agent-modal-title">AI 상세</h3>
+      </div>
+      <button class="x-btn" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-b" id="agent-detail-body"></div>
+    <div class="modal-f">
+      <span class="note" id="agent-detail-note"></span>
+      <button class="btn btn-md btn-ghost" type="button" data-close>닫기</button>
+      <button class="btn btn-md btn-blue" type="button" id="agent-inquire-btn">이 AI 도입 문의</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= modal: escrow ================= -->
+<div class="layer" id="modal-escrow" hidden>
+  <div class="layer-bg" data-close></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="escrow-title">
+    <div class="modal-h">
+      <div>
+        <p class="eyebrow">안전정산</p>
+        <h3 id="escrow-title">에스크로 &amp; 하자보수 안내</h3>
+        <p class="sub">결제금이 빌더에게 바로 넘어가지 않는 구조입니다.</p>
+      </div>
+      <button class="x-btn" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-b">
+      <div class="step">
+        <span class="no">1</span>
+        <div>
+          <h4>공고 등록 · 빌더 매칭</h4>
+          <p>업무·예산·결과물을 올리면 검증된 빌더가 지원합니다. 지원자 중 <b>1명을 선택</b>하고 범위와 납기를 확정합니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="no">2</span>
+        <div>
+          <h4>결제금 에스크로 보관</h4>
+          <p>의뢰인 결제금은 플랫폼이 보관합니다. 빌더가 세팅을 시작해도 돈은 넘어가지 않습니다. 이 중 <b>20%는 하자보수 보증금</b>으로 따로 홀드합니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="no">3</span>
+        <div>
+          <h4>납품 후 3일 검수</h4>
+          <p>납품된 AI를 실제 업무에 <b>3일간</b> 돌려 봅니다. 문제가 있으면 수정 요청을 하고, 검수 기간에는 <b>전액 환불</b>을 요청할 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="no">4</span>
+        <div>
+          <h4>승인 후 정산 · 보증금 반환</h4>
+          <p>승인하면 수수료 10~15%를 뺀 금액이 빌더에게 정산됩니다. 보증금 20%는 <b>하자보수 기간이 끝난 뒤</b> 반환됩니다.</p>
+        </div>
+      </div>
+
+      <div class="notice">
+        <b>운영 기준 3가지</b><br>
+        · <b>클라우드 실행 우선</b> — 의뢰인 PC를 켜 둬야 도는 자동화는 등록·승인하지 않습니다.<br>
+        · <b>3일 검수 + 보증금 20% 홀드백</b> — 검수 후 승인, 보증금은 하자보수 기간 동안 보관합니다.<br>
+        · <b>48시간 미응답 시 일할 환불</b> — 빌더가 48시간 넘게 응답하지 않으면 남은 기간을 일할 계산해 환불합니다.
+      </div>
+    </div>
+    <div class="modal-f">
+      <span class="note">데모 화면 · 실제 결제는 이뤄지지 않습니다</span>
+      <button class="btn btn-md btn-blue" type="button" data-close>확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- toast -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="t-ico" aria-hidden="true">✓</span>
+  <span id="toast-msg">저장되었습니다</span>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- helpers ---------- */
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return ESC_MAP[c]; });
+  }
+  function num(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+  function splitLines(t) {
+    return String(t || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  function commaList(t) {
+    return String(t || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+
+  var STORAGE_KEY = 'aikorea.jobs.v2';
+  var PAY_LABEL = { monthly: '월 구독', once: '1회성 구축' };
+  var CAT_LIST = ['마케팅·콘텐츠', '엑셀·정산', 'CS·예약', '데이터·리서치'];
+
+  /* ---------- seed data ---------- */
+  var SEED_JOBS = [
+    {
+      id: 'j1', ts: 108, spot: true, cat: '마케팅·콘텐츠', pay: 'monthly', budget: 35,
+      company: '(주)하루브랜드', industry: '마케팅 대행',
+      title: '인스타 카드뉴스 매일 자동 발행해 주실 AI 구합니다',
+      desc: '매일 아침 경제·부동산 이슈를 5장 카드뉴스로 만들어 인스타그램에 예약 발행하고 싶습니다. 브랜드 폰트와 컬러는 고정이고, 문구는 담당자가 최종 확인한 뒤 올리는 방식이면 됩니다. 지금은 디자이너가 매일 1시간씩 쓰고 있어요.',
+      deliverables: ['매일 5장 카드뉴스 이미지 (1080×1350)', '인스타그램 예약 발행 자동화', '주간 성과 요약 (도달·저장)'],
+      tools: 'n8n + GPT + Canva API', tags: ['카드뉴스', 'n8n', 'Canva'],
+      term: '5일 이내', volume: '하루 1회 · 5장',
+      deadline: 'D-5', applicants: 6, posted: '1시간 전'
+    },
+    {
+      id: 'j2', ts: 107, spot: true, cat: 'CS·예약', pay: 'monthly', budget: 29,
+      company: '스마트스토어 오후세시', industry: '온라인 쇼핑몰',
+      title: '스마트스토어 반복 문의 자동응답 (하루 80건 처리)',
+      desc: '배송·교환·환불 문의가 하루 80건인데 같은 답변만 반복하고 있습니다. FAQ와 교환 규정을 학습시켜 답변 초안을 자동으로 만들고, 애매한 문의만 사람이 확인하는 구조로 바꾸고 싶어요. 채널톡을 쓰고 있습니다.',
+      deliverables: ['문의 분류 + 답변 초안 자동 생성', '교환·환불 규정 기반 응대', '놓치면 안 되는 문의는 카카오 알림'],
+      tools: '채널톡 + 카카오 연동', tags: ['채널톡', '카카오', 'CS'],
+      term: '3일 이내', volume: '하루 80건',
+      deadline: 'D-3', applicants: 9, posted: '3시간 전'
+    },
+    {
+      id: 'j3', ts: 106, spot: true, cat: '엑셀·정산', pay: 'once', budget: 180,
+      company: '(주)한결푸드', industry: '식자재 유통',
+      title: '거래처 세금계산서 수집·월말 정산 자동화',
+      desc: '매달 말 40개 거래처 세금계산서를 홈택스에서 하나씩 내려받아 엑셀로 합치는 데 이틀이 걸립니다. 자동 수집과 금액 검증, 정산표 생성까지 한 번에 끝내고 싶습니다. 회계 프로그램은 더존을 씁니다.',
+      deliverables: ['홈택스·메일 첨부 자동 수집', '품목·금액 검증 및 오류 목록', '월말 정산 엑셀 자동 생성'],
+      tools: 'Python + 홈택스 + 엑셀', tags: ['Python', '홈택스', '엑셀'],
+      term: '1주 이내', volume: '월 1회 · 40개 거래처',
+      deadline: 'D-7', applicants: 3, posted: '5시간 전'
+    },
+    {
+      id: 'j4', ts: 105, spot: true, cat: '데이터·리서치', pay: 'monthly', budget: 25,
+      company: '(주)바른생활', industry: '생활용품 브랜드',
+      title: '경쟁사 가격 매일 수집해서 슬랙으로 받기',
+      desc: '쿠팡·네이버·자사몰 5개 상품의 가격을 매일 아침 확인해서 슬랙으로 받고 싶습니다. 가격이 5% 이상 떨어지면 그때 바로 알림이 오면 좋겠고, 주간 변동표도 엑셀로 정리되면 합니다.',
+      deliverables: ['지정 5개 상품 일일 가격 수집', '가격 5% 변동 시 즉시 알림', '주간 변동 리포트 (엑셀)'],
+      tools: 'n8n + 크롤링 + Slack', tags: ['크롤링', 'Slack', '시트'],
+      term: '2일 이내', volume: '하루 1회 · 5개 상품',
+      deadline: 'D-4', applicants: 5, posted: '어제'
+    },
+    {
+      id: 'j5', ts: 104, spot: false, cat: '데이터·리서치', pay: 'once', budget: 90,
+      company: '개인 의뢰 · 김**', industry: '상가 임대',
+      title: '상가 임대 매물 조건 모니터링 봇',
+      desc: '상가 임대 매물 중 보증금 1억 이하, 권리금 3천 이하, 1층 조건만 골라서 카카오톡으로 받고 싶습니다. 같은 매물이 여러 사이트에 중복으로 올라오니 걸러 주는 것도 필요해요.',
+      deliverables: ['조건 필터링 + 중복 매물 제거', '카카오톡 알림', '매물 상세 링크 정리'],
+      tools: '네이버부동산·당근 수집', tags: ['네이버부동산', '중복제거', '카카오톡'],
+      term: '4일 이내', volume: '하루 2회',
+      deadline: 'D-6', applicants: 2, posted: '어제'
+    },
+    {
+      id: 'j6', ts: 103, spot: false, cat: '마케팅·콘텐츠', pay: 'once', budget: 120,
+      company: '유튜브 채널 주말농장', industry: '1인 미디어',
+      title: '롱폼 영상 → 쇼츠 5개 컷편집·자막 자동화',
+      desc: '롱폼 영상 1개를 매주 쇼츠 5개로 잘라서 자막과 후킹 문구까지 넣고 싶어요. 템플릿은 저희 채널 스타일로 고정해 주세요. 지금은 편집자에게 편당 8만원을 주고 있습니다.',
+      deliverables: ['롱폼 → 쇼츠 5개 자동 컷', '한글 자막 + 후킹 문구', '썸네일 3종'],
+      tools: 'Whisper + FFmpeg + CapCut', tags: ['Whisper', 'FFmpeg', '자막'],
+      term: '6일 이내', volume: '주 1회 · 쇼츠 5개',
+      deadline: 'D-8', applicants: 7, posted: '2일 전'
+    },
+    {
+      id: 'j7', ts: 102, spot: false, cat: 'CS·예약', pay: 'monthly', budget: 22,
+      company: '미소한의원', industry: '의원·병원',
+      title: '지점 예약 문의 카카오톡 자동응답 (3개 지점)',
+      desc: '3개 지점 카카오톡 채널로 진료시간·주차·예약 문의가 하루 60건 들어옵니다. 지점별 진료시간과 예약 규칙이 달라서, 지점을 구분해 답변하고 예약 변경 건만 데스크로 넘기는 구성이 필요합니다.',
+      deliverables: ['지점 구분 + 진료시간 자동 안내', '예약 변경·취소는 데스크로 연결', '문의 유형 주간 리포트'],
+      tools: '카카오톡 채널 + 시트', tags: ['카카오톡', '예약', 'FAQ'],
+      term: '4일 이내', volume: '하루 60건 · 3개 지점',
+      deadline: 'D-2', applicants: 11, posted: '30분 전', hot: true
+    },
+    {
+      id: 'j8', ts: 101, spot: false, cat: '엑셀·정산', pay: 'once', budget: 65,
+      company: '(주)에이블컴퍼니', industry: '광고 대행',
+      title: '광고비 정산 시트 매월 자동 생성 (플랫폼 3곳)',
+      desc: '메타·구글·네이버 광고 관리자에서 캠페인별 집행액을 내려받아 클라이언트별 정산 시트로 합치는 작업을 매달 하고 있습니다. 계정이 여러 개라 손으로 하면 반나절 걸립니다.',
+      deliverables: ['플랫폼 3곳 집행액 자동 수집', '클라이언트별 정산 시트 생성', '전월 대비 증감 표시'],
+      tools: '메타·구글·네이버 + 시트', tags: ['메타', '구글', '시트'],
+      term: '2주 이내', volume: '월 1회 · 계정 12개',
+      deadline: 'D-9', applicants: 4, posted: '3일 전'
+    }
+  ];
+
+  var SEED_AGENTS = [
+    {
+      id: 'a1', mark: '카드', name: '카드뉴스봇 3.0', builder: '김도현 · 노코드 빌더',
+      cat: '마케팅·콘텐츠', monthly: 19, once: 49, setup: '3일', as: '30일 무상 수정',
+      rating: 4.9, reviews: 42, clients: 23,
+      desc: '브랜드 톤을 학습해 매일 5장 카드뉴스를 만들고 인스타그램 예약 발행까지 처리합니다.',
+      long: '브랜드 폰트·컬러·말투를 학습시켜 두면 키워드만 넣어도 카드뉴스 5장이 나옵니다. 이미지 생성 → 문구 검수 → 예약 발행까지 연결되어 있어 담당자는 최종 확인만 하면 됩니다.',
+      tags: ['n8n', 'GPT', 'Canva']
+    },
+    {
+      id: 'a2', mark: 'CS', name: 'CS지킴이', builder: '박서연 · 챗봇 기획',
+      cat: 'CS·예약', monthly: 15, once: 0, setup: '2일', as: '구독 기간 내 무제한 수정',
+      rating: 4.8, reviews: 67, clients: 41,
+      desc: 'FAQ를 학습해 문의 답변 초안을 만들고, 확신이 낮은 문의만 사람에게 넘깁니다.',
+      long: '스마트스토어·채널톡 문의를 유형별로 나누고 규정에 맞는 답변 초안을 만듭니다. 확신도가 낮은 문의는 사람에게 넘겨서 잘못된 답변으로 생기는 클레임을 줄입니다.',
+      tags: ['채널톡', '카카오', 'RAG']
+    },
+    {
+      id: 'a3', mark: '정산', name: '정산도사', builder: '이재훈 · 백엔드 개발',
+      cat: '엑셀·정산', monthly: 9, once: 120, setup: '5일', as: '6개월 하자보수',
+      rating: 4.7, reviews: 28, clients: 17,
+      desc: '세금계산서 수집부터 금액 검증, 월말 정산 엑셀 생성까지 자동으로 돌립니다.',
+      long: '홈택스와 메일 첨부에서 세금계산서를 모아 금액·품목을 대조하고, 오류가 있는 건만 따로 표시합니다. 월말에는 정산 엑셀과 요약 리포트를 자동으로 만들어 줍니다.',
+      tags: ['Python', '홈택스', 'Excel']
+    },
+    {
+      id: 'a4', mark: '리서치', name: '리서치헌터', builder: '최민지 · 데이터 엔지니어',
+      cat: '데이터·리서치', monthly: 29, once: 0, setup: '3일', as: '구독 기간 내 무제한 수정',
+      rating: 4.9, reviews: 35, clients: 19,
+      desc: '경쟁사 가격·재고·리뷰를 매일 수집해 슬랙으로 요약 리포트를 보냅니다.',
+      long: '지정한 상품·키워드의 가격과 재고를 매일 수집하고, 변동 폭이 큰 항목만 골라 슬랙으로 알립니다. 주간 리포트는 엑셀과 시트로 함께 정리됩니다.',
+      tags: ['크롤링', 'Slack', 'Sheets']
+    }
+  ];
+
+  /* ---------- state ---------- */
+  var state = {
+    q: '', cat: '전체', pay: 'all', sort: 'latest',
+    jobs: [], agents: SEED_AGENTS,
+    currentJob: null, currentAgent: null, applyJob: null,
+    lastFocus: null
+  };
+
+  /* ---------- storage ---------- */
+  function loadJobs() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed) || !parsed.length) return null;
+      return parsed;
+    } catch (e) { return null; }
+  }
+  function saveJobs() {
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.jobs)); } catch (e) { /* 저장 불가 환경 무시 */ }
+  }
+
+  /* ---------- format ---------- */
+  function budgetText(j) {
+    return (j.pay === 'monthly' ? '월 ' : '') + num(j.budget) + '만원';
+  }
+  function priceLine(j) {
+    return (j.pay === 'monthly' ? '월 ' : '1회성 ') + num(j.budget) + '만원';
+  }
+  function payNote(j) { return j.pay === 'monthly' ? '월 구독' : '총액 결제'; }
+  function payText(j) { return PAY_LABEL[j.pay] || '협의'; }
+  function ddayNum(j) { return parseInt(String(j.deadline || 'D-9').replace(/[^0-9]/g, ''), 10) || 9; }
+
+  /* ---------- filter / sort ---------- */
+  function filteredJobs() {
+    var q = state.q.trim().toLowerCase();
+    var list = state.jobs.filter(function (j) {
+      if (state.cat !== '전체' && j.cat !== state.cat) return false;
+      if (state.pay !== 'all' && j.pay !== state.pay) return false;
+      if (q) {
+        var hay = [j.title, j.company, j.industry, j.cat, j.desc, j.tools, (j.tags || []).join(' ')].join(' ').toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+    list.sort(function (a, b) {
+      if (state.sort === 'budget') return (b.budget || 0) - (a.budget || 0);
+      if (state.sort === 'applicants') return (a.applicants || 0) - (b.applicants || 0);
+      return (b.ts || 0) - (a.ts || 0);
+    });
+    return list;
+  }
+
+  /* ---------- render: tags ---------- */
+  function tagHtml(t) { return '<span class="tag">' + esc(t) + '</span>'; }
+
+  /* ---------- render: spotlight ---------- */
+  function spotCard(j) {
+    return '' +
+      '<article class="spot">' +
+        '<div class="spot-co">' + esc(j.company) + (j.industry ? ' · ' + esc(j.industry) : '') + '</div>' +
+        '<h3><button class="link-title" type="button" data-job="' + esc(j.id) + '">' + esc(j.title) + '</button></h3>' +
+        '<div class="spot-tags">' + (j.tags || []).slice(0, 3).map(tagHtml).join('') + '</div>' +
+        '<div class="spot-pay">' + priceLine(j) + '<span>' + payNote(j) + '</span></div>' +
+        '<div class="spot-foot">' +
+          '<span class="dday">마감 ' + esc(j.deadline) + '</span>' +
+          '<span>지원 ' + num(j.applicants) + '건</span>' +
+          '<button class="btn btn-sm btn-blue-line" type="button" data-apply="' + esc(j.id) + '">즉시지원</button>' +
+        '</div>' +
+      '</article>';
+  }
+  function renderSpot() {
+    var grid = $('#spot-grid');
+    if (!grid) return;
+    var list = state.jobs.filter(function (j) { return j.spot; }).slice(0, 4);
+    if (!list.length) list = state.jobs.slice(0, 4);
+    grid.innerHTML = list.map(spotCard).join('');
+  }
+
+  /* ---------- render: list ---------- */
+  function jobRow(j) {
+    var tags = (j.tags || []).slice(0, 3).map(tagHtml).join('');
+    return '' +
+      '<li class="job-row" data-row="' + esc(j.id) + '">' +
+        '<div class="co">' +
+          '<span class="co-name">' + esc(j.company) + '</span>' +
+          '<span class="co-sub">' + esc(j.industry || '개인 의뢰') + '</span>' +
+        '</div>' +
+        '<div class="rmain">' +
+          '<div class="rtitle">' +
+            '<button class="link-title" type="button" data-job="' + esc(j.id) + '">' + esc(j.title) + '</button>' +
+            (j.hot ? '<span class="tag tag-hot">인기</span>' : '') +
+          '</div>' +
+          '<div class="rtags">' + tags + '<span class="tag tag-cat">' + esc(j.cat) + '</span></div>' +
+          '<div class="rsub">' + esc(j.volume || '협의') + ' · 등록 ' + esc(j.posted) + '</div>' +
+        '</div>' +
+        '<div class="rpay"><b>' + priceLine(j) + '</b><span>' + payNote(j) + '</span></div>' +
+        '<div class="rmeta">' +
+          '<span class="term">납기 ' + esc(j.term || '협의') + '</span>' +
+          '<span class="dday">마감 ' + esc(j.deadline) + '</span>' +
+          '<span>지원 ' + num(j.applicants) + '건</span>' +
+        '</div>' +
+        '<div class="racts">' +
+          '<button class="btn btn-sm btn-line" type="button" data-job="' + esc(j.id) + '">상세보기</button>' +
+          '<button class="btn btn-sm btn-blue" type="button" data-apply="' + esc(j.id) + '">지원하기</button>' +
+        '</div>' +
+      '</li>';
+  }
+  function renderList() {
+    var box = $('#job-list');
+    if (!box) return;
+    var list = filteredJobs();
+    box.innerHTML = list.map(jobRow).join('');
+    var empty = $('#empty');
+    if (empty) empty.hidden = list.length !== 0;
+    var bc = $('#board-count');
+    if (bc) bc.textContent = '총 ' + list.length + '건';
+    var rc = $('#result-count');
+    if (rc) rc.textContent = String(list.length);
+    updateCounts();
+  }
+  function updateCounts() {
+    $$('[data-count]').forEach(function (el) {
+      var c = el.getAttribute('data-count');
+      var n = c === '전체'
+        ? state.jobs.length
+        : state.jobs.filter(function (j) { return j.cat === c; }).length;
+      el.textContent = n ? String(n) : '';
+    });
+    var stat = $('#gnb-stat');
+    if (stat) {
+      var urgent = state.jobs.filter(function (j) { return ddayNum(j) <= 3; }).length;
+      stat.textContent = '공고 ' + state.jobs.length + '건 · 마감 임박 ' + urgent + '건 · 빌더 41명 활동 중';
+    }
+  }
+
+  /* ---------- render: agents ---------- */
+  function agentCard(a) {
+    var price = a.monthly > 0 ? '월 ' + num(a.monthly) + '만원' : num(a.once) + '만원';
+    var extra = '';
+    if (a.monthly > 0 && a.once > 0) extra = '<span>+ 세팅 ' + num(a.once) + '만원</span>';
+    else if (a.monthly > 0) extra = '<span>세팅비 0원</span>';
+    else extra = '<span>1회성 구축</span>';
+    return '' +
+      '<article class="ai-card">' +
+        '<div class="ai-top">' +
+          '<span class="ai-logo">' + esc(a.mark) + '</span>' +
+          '<span class="ai-verified">검증</span>' +
+        '</div>' +
+        '<h3>' + esc(a.name) + '</h3>' +
+        '<div class="ai-builder">' + esc(a.builder) + '</div>' +
+        '<p class="ai-desc">' + esc(a.desc) + '</p>' +
+        '<div class="ai-tags">' + (a.tags || []).map(tagHtml).join('') + '</div>' +
+        '<div class="ai-price">' + price + extra + '</div>' +
+        '<div class="ai-meta">평점 ' + a.rating.toFixed(1) + ' (' + a.reviews + ') · 도입 ' + a.clients + '곳 · 셋업 ' + esc(a.setup) + '</div>' +
+        '<div class="ai-acts">' +
+          '<button class="btn btn-sm btn-line" type="button" data-agent="' + esc(a.id) + '">상세보기</button>' +
+          '<button class="btn btn-sm btn-blue-line" type="button" data-agent-inquire="' + esc(a.id) + '">도입 문의</button>' +
+        '</div>' +
+      '</article>';
+  }
+  function renderAgents() {
+    var grid = $('#agent-grid');
+    if (!grid) return;
+    grid.innerHTML = state.agents.map(agentCard).join('');
+  }
+
+  /* ---------- modal ---------- */
+  function openModal(id) {
+    var layer = document.getElementById(id);
+    if (!layer) return;
+    state.lastFocus = document.activeElement;
+    layer.hidden = false;
+    document.body.classList.add('modal-open');
+    window.setTimeout(function () {
+      var first = layer.querySelector('input:not([type=radio]), select, textarea, button:not(.x-btn)');
+      if (first) first.focus();
+    }, 40);
+  }
+  function closeLayer(layer) {
+    if (!layer) return;
+    layer.hidden = true;
+    var open = $$('.layer').some(function (l) { return !l.hidden; });
+    if (!open) {
+      document.body.classList.remove('modal-open');
+      if (state.lastFocus && typeof state.lastFocus.focus === 'function') state.lastFocus.focus();
+    }
+  }
+  function closeAll() {
+    $$('.layer').forEach(function (l) { l.hidden = true; });
+    document.body.classList.remove('modal-open');
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    $('#toast-msg').textContent = msg;
+    el.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { el.classList.remove('show'); }, 3200);
+  }
+
+  /* ---------- forms ---------- */
+  function clearErrors(form) {
+    $$('.field', form).forEach(function (f) { f.classList.remove('has-error'); });
+  }
+  function validate(form) {
+    var ok = true;
+    $$('[data-required]', form).forEach(function (el) {
+      var wrap = el.closest('.field');
+      var v = String(el.value == null ? '' : el.value).trim();
+      var bad = !v;
+      if (!bad && el.type === 'email') bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      if (!bad && el.type === 'url') bad = !/^https?:\/\/.+/.test(v);
+      if (!bad && el.type === 'number') bad = !(Number(v) > 0);
+      if (wrap) wrap.classList.toggle('has-error', bad);
+      if (bad) ok = false;
+    });
+    return ok;
+  }
+  function focusFirstError(form) {
+    var bad = form.querySelector('.field.has-error input, .field.has-error select, .field.has-error textarea');
+    if (bad) bad.focus();
+  }
+  function syncSeg(form) {
+    $$('.seg label', form).forEach(function (lab) {
+      var input = lab.querySelector('input');
+      if (input) lab.classList.toggle('is-checked', input.checked);
+    });
+  }
+  function showConfirm(wrapId, html, formEl) {
+    var wrap = document.getElementById(wrapId);
+    if (!wrap) return;
+    var old = wrap.querySelector('.confirm');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    if (formEl) formEl.style.display = 'none';
+    var panel = document.createElement('div');
+    panel.className = 'confirm';
+    panel.innerHTML = html;
+    wrap.appendChild(panel);
+    var b = panel.querySelector('[data-close]');
+    if (b) b.focus();
+  }
+  function resetPanel(wrapId, formId) {
+    var wrap = document.getElementById(wrapId);
+    var old = wrap ? wrap.querySelector('.confirm') : null;
+    while (old) {
+      old.parentNode.removeChild(old);
+      old = wrap.querySelector('.confirm');
+    }
+    var form = document.getElementById(formId);
+    if (!form) return;
+    form.style.display = '';
+    form.reset();
+    clearErrors(form);
+    syncSeg(form);
+  }
+
+  /* ---------- job detail ---------- */
+  function findJob(id) {
+    return state.jobs.filter(function (j) { return j.id === id; })[0] || null;
+  }
+  function openJobDetail(id) {
+    var j = findJob(id);
+    if (!j) return;
+    state.currentJob = j;
+    var body = $('#job-detail-body');
+    var dl = (j.deliverables && j.deliverables.length)
+      ? '<ul class="d-list">' + j.deliverables.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>'
+      : '<p style="font-size:13px;color:#94A3B8">정리된 결과물 목록이 없습니다. 지원할 때 협의해 주세요.</p>';
+
+    body.innerHTML = '' +
+      '<div class="d-top">' +
+        '<span class="tag tag-cat">' + esc(j.cat) + '</span>' +
+        '<span class="tag">' + payText(j) + '</span>' +
+        (j.hot ? '<span class="tag tag-hot">인기</span>' : '') +
+        '<span style="margin-left:auto;font-size:11.5px;color:#94A3B8">' + esc(j.posted) + ' 등록</span>' +
+      '</div>' +
+      '<h3 class="d-title">' + esc(j.title) + '</h3>' +
+      '<div class="d-co"><b style="color:#334155">' + esc(j.company) + '</b><span>·</span><span>' + esc(j.industry || '개인 의뢰') + '</span></div>' +
+      '<div class="d-box">' +
+        '<div><span class="k">예산</span><span class="v">' + priceLine(j) + '</span></div>' +
+        '<div><span class="k">마감</span><span class="v" style="color:#E5484D">' + esc(j.deadline) + '</span></div>' +
+        '<div class="side">' + payText(j) + '<br>지원 빌더 ' + num(j.applicants) + '명</div>' +
+      '</div>' +
+      '<div class="d-sec"><h4>업무 내용</h4><p>' + esc(j.desc) + '</p></div>' +
+      '<div class="d-sec"><h4>원하는 결과물</h4>' + dl + '</div>' +
+      '<div class="d-sec"><h4>조건</h4>' +
+        '<div class="spec">' +
+          '<div><span class="k">희망 납기</span><span class="v">' + esc(j.term || '협의') + '</span></div>' +
+          '<div><span class="k">하루 처리량</span><span class="v">' + esc(j.volume || '협의') + '</span></div>' +
+          '<div><span class="k">사용 중인 툴</span><span class="v">' + esc(j.tools || '협의') + '</span></div>' +
+          '<div><span class="k">과금 방식</span><span class="v">' + payText(j) + '</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="notice"><b>안전하게 진행됩니다</b> — 결제금은 에스크로에 보관되고, 납품 후 3일 검수와 승인을 거쳐 정산됩니다. 빌더가 48시간 넘게 응답하지 않으면 남은 기간을 일할 계산해 환불받을 수 있습니다.</div>';
+
+    $('#job-detail-note').textContent = '에스크로 보관 · 3일 검수 · 보증금 20%';
+    $('#job-apply-btn').setAttribute('data-job-apply', j.id);
+    openModal('modal-job');
+  }
+
+  /* ---------- apply ---------- */
+  function openApply(jobId) {
+    var j = findJob(jobId);
+    state.applyJob = j ? j.id : null;
+    resetPanel('apply-wrap', 'apply-form');
+    $('#apply-target').textContent = j
+      ? '지원 대상 · ' + j.title + ' (' + budgetText(j) + ')'
+      : '지원 대상 공고';
+    var form = $('#apply-form');
+    if (j) {
+      form.elements.pay.value = j.pay;
+      if (!form.elements.price.value) form.elements.price.value = j.budget;
+    }
+    closeLayer($('#modal-job'));
+    openModal('modal-apply');
+  }
+
+  /* ---------- agent detail ---------- */
+  function findAgent(id) {
+    return state.agents.filter(function (a) { return a.id === id; })[0] || null;
+  }
+  function openAgentDetail(id) {
+    var a = findAgent(id);
+    if (!a) return;
+    state.currentAgent = a;
+    var body = $('#agent-detail-body');
+    var cat = a.cat;
+    body.innerHTML = '' +
+      '<div class="d-top">' +
+        '<span class="ai-logo" style="width:34px;height:34px;font-size:11px">' + esc(a.mark) + '</span>' +
+        '<div><div style="font-size:16px;font-weight:800;color:#1E293B">' + esc(a.name) + '</div>' +
+        '<div style="font-size:11.5px;color:#94A3B8;margin-top:1px">' + esc(a.builder) + '</div></div>' +
+        '<span class="ai-verified" style="margin-left:auto">검증 완료</span>' +
+      '</div>' +
+      '<div class="d-sec"><h4>이 AI가 하는 일</h4><p>' + esc(a.long) + '</p></div>' +
+      '<div class="d-sec"><h4>가격 · 조건</h4>' +
+        '<div class="spec">' +
+          (a.monthly > 0 ? '<div><span class="k">월 구독</span><span class="v">월 ' + num(a.monthly) + '만원</span></div>' : '') +
+          (a.once > 0 ? '<div><span class="k">' + (a.monthly > 0 ? '세팅비' : '1회성 구축') + '</span><span class="v">' + num(a.once) + '만원</span></div>' : '') +
+          (a.once === 0 ? '<div><span class="k">초기 세팅비</span><span class="v">0원 (구독 포함)</span></div>' : '') +
+          '<div><span class="k">셋업 기간</span><span class="v">' + esc(a.setup) + '</span></div>' +
+          '<div><span class="k">A/S</span><span class="v">' + esc(a.as) + '</span></div>' +
+          '<div><span class="k">카테고리</span><span class="v">' + esc(cat) + '</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="d-sec"><h4>구성</h4><ul class="d-list">' + a.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="notice"><b>도입하면</b> — 셋업 후 3일 테스트 기간이 주어지고, 그 안에 승인하면 구독이 시작됩니다. 승인 전에는 전액 환불됩니다. 평점 ' + a.rating.toFixed(1) + ' · 도입 ' + a.clients + '곳.</div>';
+    $('#agent-detail-note').textContent = '셋업 ' + a.setup + ' · ' + a.as;
+    openModal('modal-agent');
+  }
+
+  function prefillPost(a) {
+    var form = $('#post-form');
+    form.reset();
+    clearErrors(form);
+    form.elements.title.value = a.name + ' 도입 문의';
+    form.elements.company.value = a.builder.split('·')[0].trim();
+    form.elements.industry.value = 'AI 도입 문의';
+    form.elements.cat.value = a.cat;
+    if (a.monthly > 0) {
+      form.elements.pay.value = 'monthly';
+      form.elements.budget.value = a.monthly;
+    } else {
+      form.elements.pay.value = 'once';
+      form.elements.budget.value = a.once;
+    }
+    form.elements.tools.value = a.tags.join(', ');
+    form.elements.desc.value = a.name + ' 도입을 검토하고 있습니다. ' + a.desc;
+    syncSeg(form);
+    var hint = $('#budget-hint');
+    if (hint) hint.textContent = a.monthly > 0 ? '월 구독이면 한 달에 낼 금액을 적어 주세요.' : '1회성 구축이면 전체 금액을 적어 주세요.';
+    closeAll();
+    openModal('modal-post');
+    toast(a.name + ' 정보를 공고에 채웠습니다');
+  }
+
+  /* ---------- sidebar tabs ---------- */
+  function renderMember(tab) {
+    var box = $('#member-box');
+    if (!box) return;
+    if (tab === 'builder') {
+      box.innerHTML =
+        '<p>만든 <b>AI를 팔고 싶다면</b> 데모 링크만 있으면 됩니다.<br>검증을 통과하면 보드에 바로 노출됩니다.</p>' +
+        '<button class="btn btn-lg btn-blue btn-full" type="button" data-open="modal-register">내 AI 툴 등록하기</button>' +
+        '<button class="btn btn-lg btn-line btn-full" type="button" data-scroll="#list-sec" style="margin-top:6px">AI 구인 공고 보기</button>' +
+        '<div class="fine">등록비 0원 · 수수료는 정산 시 10~15%</div>';
+    } else {
+      box.innerHTML =
+        '<p>지금 필요한 <b>업무를 자동화할 AI</b>를 찾고 있나요?<br>공고를 올리면 검증된 빌더가 지원합니다.</p>' +
+        '<button class="btn btn-lg btn-blue btn-full" type="button" data-open="modal-post">AI 구인 공고 올리기</button>' +
+        '<button class="btn btn-lg btn-line btn-full" type="button" data-open="modal-register" style="margin-top:6px">내 AI 툴 등록하기</button>' +
+        '<div class="fine">등록 무료 · 결제는 빌더 선택 후</div>';
+    }
+  }
+
+  /* ---------- filters ---------- */
+  function setCat(cat) {
+    state.cat = cat;
+    $$('#cat-chips [data-cat]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-cat') === cat));
+    });
+    renderList();
+  }
+  function setPay(pay) {
+    state.pay = pay;
+    $$('#pay-chips [data-pay]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-pay') === pay));
+    });
+    renderList();
+  }
+  function setQuery(q, scroll) {
+    state.q = q;
+    var input = $('#q');
+    if (input && input.value !== q) input.value = q;
+    renderList();
+    if (scroll) scrollToEl('#list-sec');
+  }
+  function scrollToEl(sel) {
+    var el = $(sel);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---------- global click ---------- */
+  document.addEventListener('click', function (e) {
+    var openBtn = e.target.closest('[data-open]');
+    if (openBtn) {
+      e.preventDefault();
+      var target = openBtn.getAttribute('data-open');
+      if (target === 'modal-post') {
+        if (!openBtn.hasAttribute('data-keep-form')) {
+          var pf = $('#post-form');
+          if (pf) {
+            pf.reset();
+            clearErrors(pf);
+            syncSeg(pf);
+            var hint = $('#budget-hint');
+            if (hint) hint.textContent = '1회성은 총액, 월 구독은 월 금액으로 적어 주세요.';
+          }
+        }
+      }
+      if (target === 'modal-apply') resetPanel('apply-wrap', 'apply-form');
+      if (target === 'modal-register') resetPanel('register-wrap', 'register-form');
+      openModal(target);
+      return;
+    }
+
+    var closeBtn = e.target.closest('[data-close]');
+    if (closeBtn) {
+      e.preventDefault();
+      closeLayer(closeBtn.closest('.layer'));
+      return;
+    }
+
+    var jobBtn = e.target.closest('[data-job]');
+    if (jobBtn) {
+      e.preventDefault();
+      openJobDetail(jobBtn.getAttribute('data-job'));
+      return;
+    }
+
+    var applyBtn = e.target.closest('[data-apply]');
+    if (applyBtn) {
+      e.preventDefault();
+      openApply(applyBtn.getAttribute('data-apply'));
+      return;
+    }
+
+    var agentBtn = e.target.closest('[data-agent]');
+    if (agentBtn) {
+      e.preventDefault();
+      openAgentDetail(agentBtn.getAttribute('data-agent'));
+      return;
+    }
+
+    var inqBtn = e.target.closest('[data-agent-inquire]');
+    if (inqBtn) {
+      e.preventDefault();
+      var a = findAgent(inqBtn.getAttribute('data-agent-inquire'));
+      if (a) prefillPost(a);
+      return;
+    }
+
+    var qBtn = e.target.closest('[data-q]');
+    if (qBtn) {
+      e.preventDefault();
+      setQuery(qBtn.getAttribute('data-q'), true);
+      return;
+    }
+
+    var scrollBtn = e.target.closest('[data-scroll]');
+    if (scrollBtn) {
+      e.preventDefault();
+      scrollToEl(scrollBtn.getAttribute('data-scroll'));
+      return;
+    }
+
+    var toastBtn = e.target.closest('[data-toast]');
+    if (toastBtn) {
+      e.preventDefault();
+      toast(toastBtn.getAttribute('data-toast'));
+      return;
+    }
+
+    var tabBtn = e.target.closest('#side-tabs [data-tab]');
+    if (tabBtn) {
+      e.preventDefault();
+      var tab = tabBtn.getAttribute('data-tab');
+      $$('#side-tabs [data-tab]').forEach(function (b) {
+        var on = b === tabBtn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      renderMember(tab);
+      return;
+    }
+  });
+
+  /* ---------- nav ---------- */
+  $$('#gnb [data-nav]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var nav = btn.getAttribute('data-nav');
+      $$('#gnb [data-nav]').forEach(function (b) { b.classList.toggle('on', b === btn); });
+      if (nav === 'board') {
+        setCat('전체'); setPay('all'); setQuery('', false);
+        scrollToEl('#board');
+      } else if (nav === 'agents') {
+        scrollToEl('#agents');
+      } else if (nav === 'monthly') {
+        setPay('monthly');
+        scrollToEl('#list-sec');
+      } else if (nav === 'once') {
+        setPay('once');
+        scrollToEl('#list-sec');
+      }
+    });
+  });
+
+  /* ---------- filter events ---------- */
+  $('#cat-chips').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cat]');
+    if (b) setCat(b.getAttribute('data-cat'));
+  });
+  $('#pay-chips').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pay]');
+    if (b) setPay(b.getAttribute('data-pay'));
+  });
+  $('#sort').addEventListener('change', function () {
+    state.sort = this.value;
+    renderList();
+  });
+  $('#reset-filters').addEventListener('click', function () {
+    setCat('전체');
+    setPay('all');
+    setQuery('', false);
+    state.sort = 'latest';
+    $('#sort').value = 'latest';
+  });
+
+  /* ---------- search ---------- */
+  var qTimer = null;
+  $('#q').addEventListener('input', function () {
+    var v = this.value;
+    window.clearTimeout(qTimer);
+    qTimer = window.setTimeout(function () {
+      state.q = v;
+      renderList();
+    }, 140);
+  });
+  $('#search-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    state.q = $('#q').value;
+    renderList();
+    scrollToEl('#list-sec');
+  });
+
+  /* ---------- post form ---------- */
+  var postForm = $('#post-form');
+  syncSeg(postForm);
+  postForm.addEventListener('input', function (e) {
+    if (e.target.matches('[data-required]')) {
+      var w = e.target.closest('.field');
+      if (w) w.classList.remove('has-error');
+    }
+  });
+  postForm.addEventListener('change', function (e) {
+    if (e.target.name === 'pay') {
+      syncSeg(postForm);
+      var hint = $('#budget-hint');
+      if (hint) hint.textContent = e.target.value === 'monthly'
+        ? '월 구독이면 한 달에 낼 금액을 적어 주세요.'
+        : '1회성 구축이면 전체 금액을 적어 주세요.';
+    }
+    if (e.target.matches('[data-required]')) {
+      var w = e.target.closest('.field');
+      if (w) w.classList.remove('has-error');
+    }
+  });
+  postForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate(postForm)) {
+      focusFirstError(postForm);
+      toast('필수 항목을 확인해 주세요');
+      return;
+    }
+    var tools = postForm.elements.tools.value.trim();
+    var toolTags = commaList(tools).slice(0, 3);
+    var job = {
+      id: 'u-' + Date.now(),
+      ts: Date.now(),
+      spot: false,
+      hot: false,
+      cat: postForm.elements.cat.value,
+      pay: postForm.elements.pay.value,
+      budget: Math.max(1, Math.round(Number(postForm.elements.budget.value))),
+      company: postForm.elements.company.value.trim(),
+      industry: postForm.elements.industry.value.trim() || '개인 의뢰',
+      title: postForm.elements.title.value.trim(),
+      desc: postForm.elements.desc.value.trim(),
+      deliverables: splitLines(postForm.elements.deliverables.value),
+      tools: tools || '협의',
+      tags: toolTags.length ? toolTags : [postForm.elements.cat.value],
+      term: postForm.elements.term.value,
+      volume: postForm.elements.volume.value.trim() || '협의',
+      deadline: 'D-14',
+      applicants: 0,
+      posted: '방금 전'
+    };
+    state.jobs.unshift(job);
+    saveJobs();
+
+    setCat('전체');
+    setPay('all');
+    setQuery('', false);
+    state.sort = 'latest';
+    var sortSel = $('#sort');
+    if (sortSel) sortSel.value = 'latest';
+    renderSpot();
+    renderList();
+    closeLayer($('#modal-post'));
+    postForm.reset();
+    clearErrors(postForm);
+    syncSeg(postForm);
+
+    var row = document.querySelector('[data-row="' + job.id + '"]');
+    if (row) {
+      row.classList.add('is-new');
+      window.setTimeout(function () { row.classList.remove('is-new'); }, 2800);
+      row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    toast('공고가 등록되었습니다. 빌더 지원을 기다려 주세요.');
+  });
+
+  /* ---------- apply form ---------- */
+  var applyForm = $('#apply-form');
+  applyForm.addEventListener('input', function (e) {
+    if (e.target.matches('[data-required]')) {
+      var w = e.target.closest('.field');
+      if (w) w.classList.remove('has-error');
+    }
+  });
+  applyForm.addEventListener('change', function (e) {
+    if (e.target.matches('[data-required]')) {
+      var w = e.target.closest('.field');
+      if (w) w.classList.remove('has-error');
+    }
+  });
+  applyForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate(applyForm)) {
+      focusFirstError(applyForm);
+      toast('필수 항목을 확인해 주세요');
+      return;
+    }
+    var job = findJob(state.applyJob);
+    var name = applyForm.elements.name.value.trim();
+    var builder = applyForm.elements.builder.value.trim();
+    var pay = applyForm.elements.pay.value;
+    var price = Math.max(1, Math.round(Number(applyForm.elements.price.value)));
+
+    if (job) {
+      job.applicants = Number(job.applicants || 0) + 1;
+      saveJobs();
+      renderSpot();
+      renderList();
+    }
+
+    showConfirm('apply-wrap',
+      '<div class="ico">✓</div>' +
+      '<h3>지원이 접수되었습니다</h3>' +
+      '<p>' + (job ? '의뢰인 <b>' + esc(job.company) + '</b>에게 <b>' + esc(name) + '</b>의 지원이 전달됩니다.' : '지원이 접수되었습니다.') +
+      '<br>의뢰인이 선택하면 에스크로 안내와 함께 연락이 갑니다.</p>' +
+      '<div class="summary">' +
+        (job ? '<div><span class="k">지원한 공고</span><span class="v">' + esc(job.title) + '</span></div>' : '') +
+        '<div><span class="k">AI 이름</span><span class="v">' + esc(name) + '</span></div>' +
+        '<div><span class="k">빌더</span><span class="v">' + esc(builder) + '</span></div>' +
+        '<div><span class="k">희망 가격</span><span class="v">' + (pay === 'monthly' ? '월 ' : '') + num(price) + '만원 · ' + PAY_LABEL[pay] + '</span></div>' +
+        '<div><span class="k">A/S 조건</span><span class="v">' + esc(applyForm.elements['as'].value) + '</span></div>' +
+        '<div><span class="k">현재 지원자</span><span class="v">' + (job ? num(job.applicants) + '명' : '-') + '</span></div>' +
+      '</div>' +
+      '<div class="confirm-acts"><button class="btn btn-md btn-blue btn-full" type="button" data-close>확인</button></div>',
+      applyForm);
+    toast('지원이 접수되었습니다');
+  });
+
+  /* ---------- register form ---------- */
+  var registerForm = $('#register-form');
+  registerForm.addEventListener('input', function (e) {
+    if (e.target.matches('[data-required]')) {
+      var w = e.target.closest('.field');
+      if (w) w.classList.remove('has-error');
+    }
+  });
+  registerForm.addEventListener('change', function (e) {
+    if (e.target.matches('[data-required]')) {
+      var w = e.target.closest('.field');
+      if (w) w.classList.remove('has-error');
+    }
+  });
+  registerForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate(registerForm)) {
+      focusFirstError(registerForm);
+      toast('필수 항목을 확인해 주세요');
+      return;
+    }
+    var name = registerForm.elements.name.value.trim();
+    var pay = registerForm.elements.pay.value;
+    var price = Math.max(1, Math.round(Number(registerForm.elements.price.value)));
+
+    showConfirm('register-wrap',
+      '<div class="ico">✓</div>' +
+      '<h3>등록 신청이 접수되었습니다</h3>' +
+      '<p><b>' + esc(name) + '</b>이(가) 검증 대기열에 들어갔습니다.<br>영업일 1일 안에 데모 링크를 직접 실행해 확인한 뒤 보드에 노출됩니다.</p>' +
+      '<div class="summary">' +
+        '<div><span class="k">AI 이름</span><span class="v">' + esc(name) + '</span></div>' +
+        '<div><span class="k">빌더</span><span class="v">' + esc(registerForm.elements.builder.value.trim()) + '</span></div>' +
+        '<div><span class="k">카테고리</span><span class="v">' + esc(registerForm.elements.cat.value) + '</span></div>' +
+        '<div><span class="k">과금 방식</span><span class="v">' + PAY_LABEL[pay] + '</span></div>' +
+        '<div><span class="k">가격</span><span class="v">' + (pay === 'monthly' ? '월 ' : '') + num(price) + '만원</span></div>' +
+        '<div><span class="k">셋업 기간</span><span class="v">' + esc(registerForm.elements.setup.value) + '</span></div>' +
+        '<div><span class="k">A/S 조건</span><span class="v">' + esc(registerForm.elements['as'].value) + '</span></div>' +
+      '</div>' +
+      '<div class="confirm-acts"><button class="btn btn-md btn-blue btn-full" type="button" data-close>확인</button></div>',
+      registerForm);
+    toast('검증 신청이 접수되었습니다 (심사 대기)');
+  });
+
+  /* ---------- detail foot buttons ---------- */
+  $('#job-apply-btn').addEventListener('click', function () {
+    var id = this.getAttribute('data-job-apply');
+    if (id) openApply(id);
+  });
+  $('#agent-inquire-btn').addEventListener('click', function () {
+    if (state.currentAgent) prefillPost(state.currentAgent);
+  });
+
+  /* ---------- esc key ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var open = $$('.layer').filter(function (l) { return !l.hidden; });
+    if (open.length) closeLayer(open[open.length - 1]);
+  });
+
+  /* ---------- demo reset ---------- */
+  var resetBtn = $('#demo-reset');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      if (!window.confirm('이 브라우저에 저장된 데모 공고를 모두 지우고 처음 상태로 돌아갑니다. 계속할까요?')) return;
+      try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+      window.location.reload();
+    });
+  }
+
+  /* ---------- boot ---------- */
+  var saved = loadJobs();
+  state.jobs = saved || JSON.parse(JSON.stringify(SEED_JOBS));
+  renderSpot();
+  renderList();
+  renderAgents();
+  renderMember('client');
+})();
+</script>
+</body>
+</html>
