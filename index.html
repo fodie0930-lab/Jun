@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIKOREA | AI 구인·구직 포털</title>
 <meta name="description" content="사람 대신 일할 AI를 구하는 곳. AI 구함 공고를 올리면 검증된 AI 빌더가 지원하고, 안전정산으로 납품·검수·정산까지 진행합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fodie0930-lab.github.io/Jun/">
+<meta property="og:title" content="AIKOREA | AI 구인·구직 포털">
+<meta property="og:description" content="선점검 후구독 · 3중 신분인증 기반 검증된 AI 에이전트 매칭 플랫폼">
+<meta property="og:image" content="https://fodie0930-lab.github.io/Jun/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIKOREA - 사람 대신 AI 툴을 구합니다. 선점검 후구독, 3중 신분인증">
+<meta property="og:site_name" content="AIKOREA">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIKOREA | AI 구인·구직 포털">
+<meta name="twitter:description" content="선점검 후구독 · 3중 신분인증 기반 검증된 AI 에이전트 매칭 플랫폼">
+<meta name="twitter:image" content="https://fodie0930-lab.github.io/Jun/og-image.png">
 <style>
 /* ============ base ============ */
 *{box-sizing:border-box}
@@ -214,7 +228,18 @@ input,select,textarea{font-family:inherit;font-size:14px;color:#1F2937}
 }
 .ai-verified{display:inline-flex;align-items:center;gap:3px;padding:2px 5px;border-radius:3px;background:#E9F7F1;color:#0E8A5F;font-size:10.5px;font-weight:800}
 .ai-card h3{font-size:14.5px;font-weight:800;color:#1E293B;letter-spacing:-.3px}
-.ai-builder{font-size:11.5px;color:#94A3B8;margin-top:2px}
+.ai-builder{
+  display:inline-flex;align-items:center;gap:4px;width:100%;margin-top:2px;padding:0;
+  background:none;border:0;text-align:left;font-size:11.5px;color:#64748B;line-height:1.45;
+}
+.ai-builder .h{color:#94A3B8;font-weight:600}
+.ai-builder .bf-go{
+  margin-left:auto;flex:none;padding:1px 4px;border-radius:3px;background:#EEF4FF;
+  color:#2B66F6;font-size:10px;font-weight:800;
+}
+.ai-builder:hover{color:#2B66F6}
+.ai-builder:hover .h{color:#2B66F6}
+.ai-builder:hover .bf-go{background:#2B66F6;color:#fff}
 .ai-desc{
   font-size:12.5px;color:#4B5563;line-height:1.55;margin-top:9px;min-height:39px;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
@@ -225,6 +250,84 @@ input,select,textarea{font-family:inherit;font-size:14px;color:#1F2937}
 .ai-meta{font-size:11.5px;color:#7B8794;margin-top:4px}
 .ai-acts{display:flex;gap:6px;margin-top:11px}
 .ai-acts .btn{flex:1}
+
+/* ============ builder resume ============ */
+.bf-top{display:flex;align-items:flex-start;gap:12px}
+.bf-avatar{
+  width:52px;height:52px;border-radius:10px;background:#EEF4FF;color:#2B66F6;
+  display:grid;place-items:center;font-size:16px;font-weight:800;flex:none;
+}
+.bf-name{font-size:17px;font-weight:800;color:#1E293B;letter-spacing:-.4px}
+.bf-name .bf-handle{font-size:13px;font-weight:800;color:#2B66F6;margin-left:5px}
+.bf-field{font-size:12.5px;color:#475569;margin-top:3px}
+.bf-meta{font-size:11.5px;color:#94A3B8;margin-top:3px;line-height:1.5}
+.bf-level{
+  margin-left:auto;flex:none;display:inline-flex;align-items:center;height:24px;padding:0 9px;
+  border-radius:12px;background:#E9F7F1;color:#0E8A5F;font-size:11.5px;font-weight:800;
+}
+.bf-level.two{background:#EEF4FF;color:#2B66F6}
+.bf-intro{
+  margin-top:14px;padding:11px 13px;background:#F8FAFC;border-left:3px solid #C9D8F5;
+  border-radius:0 4px 4px 0;font-size:13px;color:#475569;line-height:1.72;
+}
+.bf-hours{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;color:#64748B}
+.bf-hours b{color:#334155;font-weight:800}
+.bf-block{margin-top:20px}
+.bf-block h4{font-size:13px;font-weight:800;color:#1E293B;letter-spacing:-.2px}
+.bf-block h4 .cnt{font-size:11px;font-weight:700;color:#94A3B8;margin-left:5px}
+.vf-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}
+.vf{border:1px solid #E5E7EB;border-radius:4px;padding:9px 10px;background:#fff;min-width:0}
+.vf b{display:block;font-size:12px;font-weight:800;color:#334155}
+.vf span{display:block;font-size:11px;color:#94A3B8;margin-top:2px}
+.vf.ok{border-color:#BBF7D0;background:#F6FEF9}
+.vf.ok b::before{content:"✓ ";color:#0E8A5F}
+.vf.off{border-style:dashed;background:#FAFBFC}
+.vf.off b{color:#94A3B8}
+.vf.off b::before{content:"— ";color:#CBD5E1}
+.bf-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:9px}
+.bf-stats > div{border:1px solid #EEF1F5;background:#FBFCFE;border-radius:4px;padding:10px 6px;text-align:center}
+.bf-stats b{display:block;font-size:17px;font-weight:800;color:#2B66F6;letter-spacing:-.5px}
+.bf-stats span{display:block;font-size:11px;color:#7B8794;margin-top:2px}
+.bf-fine{font-size:11px;color:#A3ADBB;margin-top:7px}
+.pf{border:1px solid #E5E7EB;border-radius:6px;padding:13px 14px;margin-top:9px;background:#fff}
+.pf + .pf{margin-top:8px}
+.pf-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pf-tool{font-size:13.5px;font-weight:800;color:#1E293B;letter-spacing:-.2px}
+.pf-ind{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:3px;background:#F1F4F8;color:#64748B;font-size:11px;font-weight:700}
+.pf-line{font-size:11.5px;color:#94A3B8;margin-top:4px}
+.pf-effect{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.pf-effect > div{border:1px solid #EEF1F5;border-radius:4px;padding:7px 9px;background:#FBFCFE}
+.pf-effect span{display:block;font-size:10.5px;color:#94A3B8}
+.pf-effect b{display:block;font-size:12px;color:#334155;margin-top:1px;line-height:1.45}
+.pf-list{margin-top:8px}
+.pf-demo{margin-top:9px;padding:7px 9px;border-radius:4px;background:#F8FAFC;font-size:11.5px;color:#64748B;line-height:1.6}
+.pf-demo b{color:#2B66F6;margin-right:4px}
+.rv{
+  margin-top:9px;padding:11px 13px;background:#fff;border:1px solid #EEF1F5;
+  border-left:3px solid #C9D8F5;border-radius:0 4px 4px 0;
+  font-size:12.5px;color:#475569;line-height:1.7;
+}
+.rv + .rv{margin-top:7px}
+.rv cite{display:block;margin-top:5px;font-size:11px;color:#94A3B8;font-style:normal}
+.bf-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.bf-chip{
+  display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;
+  border:1px solid #E5E7EB;border-radius:15px;background:#fff;font-size:11.5px;color:#334155;
+}
+.bf-chip:hover{border-color:#2B66F6;color:#2B66F6}
+.bf-chip b{font-weight:800}
+.bf-chip span{color:#94A3B8;font-weight:600}
+.bf-chip .lv{
+  font-style:normal;padding:1px 4px;border-radius:3px;background:#E9F7F1;
+  color:#0E8A5F;font-size:10px;font-weight:800;
+}
+.bf-link{
+  display:inline-flex;align-items:center;gap:4px;margin-top:3px;padding:0;
+  background:none;border:0;font-size:11.5px;color:#64748B;text-align:left;
+}
+.bf-link:hover{color:#2B66F6;text-decoration:underline;text-underline-offset:2px}
+.bf-link b{font-weight:800;color:#475569}
+.bf-link:hover b{color:#2B66F6}
 
 /* ============ sidebar ============ */
 .side{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
@@ -460,6 +563,11 @@ body.modal-open{overflow:hidden}
   .layer{padding:0;align-items:flex-end}
   .modal{max-width:none;border-radius:10px 10px 0 0;max-height:94vh}
   .spec{grid-template-columns:1fr}
+  .vf-list{grid-template-columns:1fr 1fr}
+  .bf-stats{grid-template-columns:1fr 1fr}
+  .pf-effect{grid-template-columns:1fr}
+  .bf-top{flex-wrap:wrap}
+  .bf-level{margin-left:0}
   .d-title{font-size:18px}
   .confirm{padding:20px 18px 14px}
 }
@@ -734,7 +842,7 @@ body.modal-open{overflow:hidden}
     <section class="sec" id="agents">
       <div class="sec-head">
         <h2>바로 채용 가능한 검증 AI</h2>
-        <span class="desc">데모 링크를 직접 실행해 확인한 AI만 올라옵니다</span>
+        <span class="desc">데모를 직접 실행해 확인한 AI만 · 빌더 이름을 누르면 이력서·신분인증</span>
         <button class="more" type="button" data-open="modal-register">
           내 AI 등록
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg>
@@ -746,7 +854,7 @@ body.modal-open{overflow:hidden}
         <article class="ai-card">
           <div class="ai-top"><span class="ai-logo">카드</span><span class="ai-verified">검증</span></div>
           <h3>카드뉴스봇 3.0</h3>
-          <div class="ai-builder">김도현 · 노코드 빌더</div>
+          <button class="ai-builder" type="button" data-builder="b1" title="김도현 빌더 이력서·포트폴리오 보기">김도현 · 노코드 빌더 <span class="h">@nocode_dohyun</span><span class="bf-go">이력서</span></button>
           <p class="ai-desc">브랜드 톤을 학습해 매일 5장 카드뉴스를 만들고 인스타그램 예약 발행까지 처리합니다.</p>
           <div class="ai-tags"><span class="tag">n8n</span><span class="tag">GPT</span><span class="tag">Canva</span></div>
           <div class="ai-price">월 19만원 <span>+ 세팅 49만원</span></div>
@@ -756,7 +864,7 @@ body.modal-open{overflow:hidden}
         <article class="ai-card">
           <div class="ai-top"><span class="ai-logo">CS</span><span class="ai-verified">검증</span></div>
           <h3>CS지킴이</h3>
-          <div class="ai-builder">박서연 · 챗봇 기획</div>
+          <button class="ai-builder" type="button" data-builder="b2" title="박서연 빌더 이력서·포트폴리오 보기">박서연 · 챗봇 기획 <span class="h">@cs_hana_ai</span><span class="bf-go">이력서</span></button>
           <p class="ai-desc">FAQ를 학습해 문의 답변 초안을 만들고, 확신이 낮은 문의만 사람에게 넘깁니다.</p>
           <div class="ai-tags"><span class="tag">채널톡</span><span class="tag">카카오</span><span class="tag">RAG</span></div>
           <div class="ai-price">월 15만원 <span>세팅비 0원</span></div>
@@ -766,7 +874,7 @@ body.modal-open{overflow:hidden}
         <article class="ai-card">
           <div class="ai-top"><span class="ai-logo">정산</span><span class="ai-verified">검증</span></div>
           <h3>정산도사</h3>
-          <div class="ai-builder">이재훈 · 백엔드 개발</div>
+          <button class="ai-builder" type="button" data-builder="b3" title="이재훈 빌더 이력서·포트폴리오 보기">이재훈 · 백엔드 개발 <span class="h">@ops_jun</span><span class="bf-go">이력서</span></button>
           <p class="ai-desc">세금계산서 수집부터 금액 검증, 월말 정산 엑셀 생성까지 자동으로 돌립니다.</p>
           <div class="ai-tags"><span class="tag">Python</span><span class="tag">홈택스</span><span class="tag">Excel</span></div>
           <div class="ai-price">월 9만원 <span>+ 세팅 120만원</span></div>
@@ -776,7 +884,7 @@ body.modal-open{overflow:hidden}
         <article class="ai-card">
           <div class="ai-top"><span class="ai-logo">리서치</span><span class="ai-verified">검증</span></div>
           <h3>리서치헌터</h3>
-          <div class="ai-builder">최민지 · 데이터 엔지니어</div>
+          <button class="ai-builder" type="button" data-builder="b4" title="최민지 빌더 이력서·포트폴리오 보기">최민지 · 데이터 엔지니어 <span class="h">@data_minji</span><span class="bf-go">이력서</span></button>
           <p class="ai-desc">경쟁사 가격·재고·리뷰를 매일 수집해 슬랙으로 요약 리포트를 보냅니다.</p>
           <div class="ai-tags"><span class="tag">크롤링</span><span class="tag">Slack</span><span class="tag">Sheets</span></div>
           <div class="ai-price">월 29만원 <span>세팅비 0원</span></div>
@@ -1250,6 +1358,27 @@ body.modal-open{overflow:hidden}
   </div>
 </div>
 
+<!-- ================= modal: builder resume ================= -->
+<div class="layer" id="modal-builder" hidden>
+  <div class="layer-bg" data-close></div>
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="builder-title">
+    <div class="modal-h">
+      <div>
+        <p class="eyebrow">빌더 이력서 · 포트폴리오</p>
+        <h3 id="builder-title">빌더</h3>
+        <p class="sub" id="builder-sub"></p>
+      </div>
+      <button class="x-btn" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-b" id="builder-body"></div>
+    <div class="modal-f">
+      <span class="note" id="builder-note">샘플 10건 점검은 무료 · 점검 완료 승인 후 첫 달 구독료</span>
+      <button class="btn btn-md btn-ghost" type="button" data-close>닫기</button>
+      <button class="btn btn-md btn-blue" type="button" id="builder-sample-btn">이 빌더에게 무료 샘플 10건 점검 요청</button>
+    </div>
+  </div>
+</div>
+
 <!-- ================= modal: escrow ================= -->
 <div class="layer" id="modal-escrow" hidden>
   <div class="layer-bg" data-close></div>
@@ -1456,11 +1585,175 @@ body.modal-open{overflow:hidden}
     }
   ];
 
+  /* ---------- builders (빌더 이력서 · 3중 신분인증) ---------- */
+  var SEED_BUILDERS = [
+    {
+      id: 'b1', agent: 'a1', name: '김도현', handle: '@nocode_dohyun', mark: '도현',
+      field: '노코드 자동화 · 콘텐츠 파이프라인', entity: '개인 프리랜서',
+      region: '서울 마포', since: '2024.03부터 활동', level: 2,
+      hours: '평일 10:00~19:00 · 토 10:00~14:00 (긴급 장애는 주말에도 연락 가능)',
+      intro: '노코드 툴로 반복 업무를 붙이는 일을 합니다. 기획·제작·배포를 혼자 끝내고, 넘겨받은 사람이 그대로 돌릴 수 있게 문서와 영상으로 남기는 걸 원칙으로 합니다. 콘텐츠·견적서처럼 매일 반복되는 문서 업무를 주로 맡습니다.',
+      verify: [
+        { name: 'PASS 실명인증', on: true, date: '2024.04.11 확인' },
+        { name: '1원 계좌 실명일치', on: true, date: '2024.04.11 확인' },
+        { name: '사업자등록 인증', on: false, date: '개인 프리랜서 · 미해당' }
+      ],
+      stats: [
+        { v: '23건', k: '누적 매칭' },
+        { v: '96%', k: '선점검 통과율' },
+        { v: '21분', k: '평균 응답 속도' },
+        { v: '98%', k: '48시간 내 복구' }
+      ],
+      portfolios: [
+        {
+          tool: '카드뉴스봇 3.0', industry: '프랜차이즈 외식 브랜드 · 마케팅팀',
+          stack: 'n8n + GPT-4o + Canva API',
+          before: '주 3회 5장 제작 · 디자이너 월 12시간',
+          after: '매일 5장 발행 · 담당자 검수 하루 20분',
+          effects: ['월 38시간 인력 절감', '발행량 2.3배 · 브랜드 톤 유지'],
+          demo: '업종 톤을 반영한 샘플 10건을 같은 조건으로 생성해 전/후 비교표로 확인'
+        },
+        {
+          tool: '견적서·발주서 자동 정리', industry: '인테리어 시공사 · 대표 1인',
+          stack: 'n8n + GPT + 구글 시트',
+          before: '카톡 견적 월 180건 손입력 · 누락 월 4건',
+          after: '자동 파싱 후 시트 기록 · 오류율 1.8%',
+          effects: ['입력 시간 92% 절감', '금액 누락 0건'],
+          demo: '실제 견적서 10건을 넣어 파싱 결과와 원본을 1:1 대조'
+        }
+      ],
+      reviews: [
+        { text: '디자이너 없이 매일 카드뉴스가 나옵니다. 브랜드 톤이 안 흔들려서 놀랐어요.', who: '프랜차이즈 마케팅 담당 · 정O아' },
+        { text: '견적서 붙여넣으면 시트가 알아서 채워집니다. 첫 점검 10건이 다 맞았어요.', who: '인테리어 업체 대표 · 김O수' }
+      ]
+    },
+    {
+      id: 'b2', agent: 'a2', name: '박서연', handle: '@cs_hana_ai', mark: '서연',
+      field: 'CS 챗봇 기획 · 상담 스크립트 설계', entity: '스튜디오 하나 (개인사업자)',
+      region: '경기 성남', since: '2023.11부터 활동', level: 3,
+      hours: '평일 09:30~18:30 · 점검 요청은 24시간 접수',
+      intro: '스마트스토어·병원·학원의 문의 응대를 자동화합니다. 답변을 많이 만드는 것보다 잘못된 답변이 나가지 않게 만드는 쪽을 먼저 봅니다. 확신이 낮은 문의는 사람에게 넘기도록 설계하고, 넘어간 사유를 매주 리포트로 정리합니다.',
+      verify: [
+        { name: 'PASS 실명인증', on: true, date: '2023.11.02 확인' },
+        { name: '1원 계좌 실명일치', on: true, date: '2023.11.02 확인' },
+        { name: '사업자등록 인증', on: true, date: '2023.11.06 확인 · 123-45-*****' }
+      ],
+      stats: [
+        { v: '41건', k: '누적 매칭' },
+        { v: '94%', k: '선점검 통과율' },
+        { v: '13분', k: '평균 응답 속도' },
+        { v: '100%', k: '48시간 내 복구' }
+      ],
+      portfolios: [
+        {
+          tool: 'CS지킴이', industry: '스마트스토어 뷰티 브랜드',
+          stack: '채널톡 + RAG + GPT-4o mini',
+          before: '하루 문의 140건 · 첫 응답 4시간',
+          after: '자동 초안 78% · 첫 응답 11분',
+          effects: ['오답률 0.9% (월 200건 표본)', '야간 상담 인력 1명 대응 제거'],
+          demo: 'FAQ 100건을 학습시킨 뒤 샘플 질문 10건의 답변을 규정과 대조'
+        },
+        {
+          tool: '지점 예약 응답', industry: '동네 의원 3개 지점',
+          stack: '카카오톡 채널 + 구글 시트',
+          before: '데스크 통화 하루 60건',
+          after: '진료시간·주차 62% 자동 안내 · 예약 변경만 연결',
+          effects: ['응대 시간 41% 감소', '놓친 문의 0건'],
+          demo: '지점별 진료시간표를 넣고 지점 구분 질문 10건으로 테스트'
+        }
+      ],
+      reviews: [
+        { text: '밤에 들어온 문의 답장이 아침에 이미 초안으로 쌓여 있습니다.', who: '뷰티 스토어 운영 · 이O진' },
+        { text: '지점 구분을 틀리지 않아서 데스크가 편해졌습니다.', who: '의원 원무팀 · 박O미' }
+      ]
+    },
+    {
+      id: 'b3', agent: 'a3', name: '이재훈', handle: '@ops_jun', mark: '재훈',
+      field: '백엔드 개발 · 정산·재고 자동화', entity: '법인 사업자 · (주)옵스준',
+      region: '서울 구로', since: '2023.06부터 활동', level: 3,
+      hours: '평일 10:00~18:00 · 장애 대응은 24시간',
+      intro: '엑셀과 수기로 돌아가던 정산·재고 업무를 서버에서 자동으로 돌게 만듭니다. 회계·물류 담당자가 직접 확인할 수 있게 대조표를 같이 만들고, 원본 데이터는 의뢰인 서버에만 두는 구조로 짭니다.',
+      verify: [
+        { name: 'PASS 실명인증', on: true, date: '2023.06.19 확인' },
+        { name: '1원 계좌 실명일치', on: true, date: '2023.06.19 확인' },
+        { name: '사업자등록 인증', on: true, date: '2023.06.21 확인 · 법인 214-8*-*****' }
+      ],
+      stats: [
+        { v: '17건', k: '누적 매칭' },
+        { v: '100%', k: '선점검 통과율' },
+        { v: '34분', k: '평균 응답 속도' },
+        { v: '96%', k: '48시간 내 복구' }
+      ],
+      portfolios: [
+        {
+          tool: '정산도사', industry: '광고 대행사 · 재무팀',
+          stack: 'Python + 홈택스 + Google Sheets API',
+          before: '월말 정산 반나절 · 오류 월 3~4건',
+          after: '자동 대조 후 월말 40분 · 오류율 0.2%',
+          effects: ['정산 시간 12시간 → 40분', '세금계산서 누락 0건'],
+          demo: '세금계산서 10건으로 금액·품목 대조표를 만들어 원본과 비교'
+        },
+        {
+          tool: '재고·발주 동기화', industry: '식자재 유통 중소기업',
+          stack: 'Python + ERP API + Slack',
+          before: '엑셀 수기 발주 · 결품 월 6건',
+          after: '30분 주기 자동 동기화 · 결품 알림',
+          effects: ['결품 0건', '발주 업무 시간 85% 감소'],
+          demo: '재고 10개 품목으로 발주서 생성 결과를 실제 발주 내역과 비교'
+        }
+      ],
+      reviews: [
+        { text: '월말에 야근하던 정산이 40분으로 줄었습니다.', who: '광고대행사 재무팀 · 최O혁' },
+        { text: '장애 때 연락하면 원인을 먼저 짚어 주고 고칩니다.', who: '식자재 유통 IT 담당 · 오O석' }
+      ]
+    },
+    {
+      id: 'b4', agent: 'a4', name: '최민지', handle: '@data_minji', mark: '민지',
+      field: '데이터 수집 · 리서치 리포팅', entity: '개인 프리랜서',
+      region: '부산 해운대', since: '2024.01부터 활동', level: 2,
+      hours: '평일 13:00~22:00 (오전은 수집 배치 운영)',
+      intro: '가격·재고·리뷰처럼 매일 바뀌는 데이터를 모아 보기 좋게 정리합니다. 수집보다 “볼 수 있게 만드는 것”에 시간을 더 쓰고, 변동이 큰 항목만 골라 알림으로 보내드립니다. 수집 대상 사이트의 이용약관을 먼저 확인하고 진행합니다.',
+      verify: [
+        { name: 'PASS 실명인증', on: true, date: '2024.01.15 확인' },
+        { name: '1원 계좌 실명일치', on: true, date: '2024.01.15 확인' },
+        { name: '사업자등록 인증', on: false, date: '개인 프리랜서 · 미해당' }
+      ],
+      stats: [
+        { v: '19건', k: '누적 매칭' },
+        { v: '92%', k: '선점검 통과율' },
+        { v: '28분', k: '평균 응답 속도' },
+        { v: '97%', k: '48시간 내 복구' }
+      ],
+      portfolios: [
+        {
+          tool: '리서치헌터', industry: '온라인 셀러 · 소상공인',
+          stack: 'Python 크롤링 + Slack + Sheets',
+          before: '주 2회 6시간 수기 확인',
+          after: '매일 자동 수집 · 변동 큰 항목만 알림',
+          effects: ['조사 시간 95% 절감', '가격 대응 3일 → 당일'],
+          demo: '경쟁사 10곳 · 상품 10건으로 수집 결과를 직접 대조'
+        },
+        {
+          tool: '리뷰 VOC 리포트', industry: '뷰티 브랜드 · MD팀',
+          stack: 'Python + GPT 분류 + Looker Studio',
+          before: '리뷰 4,000건 중 표본 200건 수작업',
+          after: '전체 자동 분류 · 주간 리포트',
+          effects: ['분석 커버리지 5% → 100%', '불만 유형 7종 자동 태깅'],
+          demo: '리뷰 10건으로 분류 결과와 사람이 읽은 판단을 비교'
+        }
+      ],
+      reviews: [
+        { text: '경쟁사 가격이 오르면 그날 오전에 슬랙으로 옵니다.', who: '온라인 셀러 · 한O영' },
+        { text: '리뷰 4천 건을 다 읽어 준 건 처음입니다.', who: '뷰티 브랜드 MD · 윤O라' }
+      ]
+    }
+  ];
+
   /* ---------- state ---------- */
   var state = {
     q: '', cat: '전체', pay: 'all', sort: 'latest',
     jobs: [], agents: SEED_AGENTS,
-    currentJob: null, currentAgent: null, applyJob: null,
+    currentJob: null, currentAgent: null, currentBuilder: null, applyJob: null,
     lastFocus: null
   };
 
@@ -1606,7 +1899,9 @@ body.modal-open{overflow:hidden}
           '<span class="ai-verified">검증</span>' +
         '</div>' +
         '<h3>' + esc(a.name) + '</h3>' +
-        '<div class="ai-builder">' + esc(a.builder) + '</div>' +
+        '<button class="ai-builder" type="button" data-builder="' + esc((findBuilderByAgent(a.id) || {}).id || '') + '" title="' + esc(a.builder.split('·')[0].trim()) + ' 빌더 이력서·포트폴리오 보기">' +
+          esc(a.builder) + (findBuilderByAgent(a.id) ? ' <span class="h">' + esc(findBuilderByAgent(a.id).handle) + '</span><span class="bf-go">이력서</span>' : '') +
+        '</button>' +
         '<p class="ai-desc">' + esc(a.desc) + '</p>' +
         '<div class="ai-tags">' + (a.tags || []).map(tagHtml).join('') + '</div>' +
         '<div class="ai-price">' + price + extra + '</div>' +
@@ -1766,6 +2061,10 @@ body.modal-open{overflow:hidden}
           (j.pay === 'monthly' && Number(j.setupFee) > 0 ? '<div><span class="k">초기 세팅비</span><span class="v">' + num(j.setupFee) + '만원 (1회)</span></div>' : '') +
         '</div>' +
       '</div>' +
+      '<div class="d-sec"><h4>지원한 빌더 <span style="font-size:11px;font-weight:700;color:#94A3B8;margin-left:5px">' + num(j.applicants) + '명 중 일부</span></h4>' +
+        '<div class="bf-chips">' + builderChips(j.id, 2) + '</div>' +
+        '<p class="bf-fine">빌더 이름을 누르면 이력서·포트폴리오와 신분인증 상태를 볼 수 있습니다. 전체 지원 목록은 점검 요청 후 공개됩니다.</p>' +
+      '</div>' +
       '<div class="notice"><b>선점검 후구독으로 진행됩니다</b> — 구독료 입금 전 빌더 테스트 환경에서 샘플 10건을 점검하고, 「점검 완료」 승인 뒤에 첫 달 구독료를 입금합니다. 점검 단계에서는 원본 코드와 의뢰인 실계정을 넘기지 않아 양쪽이 보호됩니다. 월 구독 중 장애가 48시간 안에 고쳐지지 않으면 남은 일수를 일할 계산해 환불합니다.</div>';
 
     $('#job-detail-note').textContent = '입금 전 샘플 10건 점검 · 점검 완료 후 첫 달 구독료';
@@ -1804,7 +2103,13 @@ body.modal-open{overflow:hidden}
       '<div class="d-top">' +
         '<span class="ai-logo" style="width:34px;height:34px;font-size:11px">' + esc(a.mark) + '</span>' +
         '<div><div style="font-size:16px;font-weight:800;color:#1E293B">' + esc(a.name) + '</div>' +
-        '<div style="font-size:11.5px;color:#94A3B8;margin-top:1px">' + esc(a.builder) + '</div></div>' +
+        (function () {
+          var b = findBuilderByAgent(a.id);
+          if (!b) return '<div style="font-size:11.5px;color:#94A3B8;margin-top:1px">' + esc(a.builder) + '</div>';
+          return '<button class="bf-link" type="button" data-builder="' + esc(b.id) + '">' +
+            '<b>' + esc(b.name) + '</b> ' + esc(b.handle) + ' · 이력서·포트폴리오 보기 ›</button>';
+        })() +
+        '</div>' +
         '<span class="ai-verified" style="margin-left:auto">검증 완료</span>' +
       '</div>' +
       '<div class="d-sec"><h4>이 AI가 하는 일</h4><p>' + esc(a.long) + '</p></div>' +
@@ -1822,6 +2127,128 @@ body.modal-open{overflow:hidden}
       '<div class="notice"><b>도입하면</b> — 구독료 입금 전 빌더 테스트 환경에서 샘플 10건을 먼저 돌려 봅니다. 결과를 확인하고 「점검 완료」를 승인한 뒤에 첫 달 구독료가 청구되고, 정식 계정 연동이 시작됩니다. 평점 ' + a.rating.toFixed(1) + ' · 도입 ' + a.clients + '곳.</div>';
     $('#agent-detail-note').textContent = '셋업 ' + a.setup + ' · ' + a.as;
     openModal('modal-agent');
+  }
+
+  /* ---------- builder resume ---------- */
+  function findBuilder(id) {
+    return SEED_BUILDERS.filter(function (b) { return b.id === id; })[0] || null;
+  }
+  function findBuilderByAgent(agentId) {
+    return SEED_BUILDERS.filter(function (b) { return b.agent === agentId; })[0] || null;
+  }
+  function builderChips(jobId, n) {
+    var seed = 0;
+    String(jobId).split('').forEach(function (c) { seed = (seed * 31 + c.charCodeAt(0)) % 9973; });
+    var out = '';
+    for (var i = 0; i < Math.min(n || 2, SEED_BUILDERS.length); i++) {
+      var b = SEED_BUILDERS[(seed + i * 3) % SEED_BUILDERS.length];
+      out += '<button class="bf-chip" type="button" data-builder="' + esc(b.id) + '">' +
+        '<b>' + esc(b.name) + '</b> <span>' + esc(b.handle) + '</span>' +
+        '<em class="lv">' + (b.level === 3 ? '3중' : '2중') + ' 인증</em></button>';
+    }
+    return out;
+  }
+
+  function openBuilderDetail(id) {
+    var b = findBuilder(id);
+    if (!b) return;
+    state.currentBuilder = b;
+    var ag = findAgent(b.agent);
+
+    $('#builder-title').textContent = b.name + ' ' + b.handle;
+    $('#builder-sub').textContent = b.field + ' · ' + b.entity;
+
+    var badge = b.level === 3
+      ? '<span class="bf-level">3중 인증 · 사업자</span>'
+      : '<span class="bf-level two">2중 인증 · 개인</span>';
+
+    var vf = b.verify.map(function (v) {
+      return '<div class="vf ' + (v.on ? 'ok' : 'off') + '"><b>' + esc(v.name) + '</b><span>' + esc(v.date) + '</span></div>';
+    }).join('');
+
+    var stats = b.stats.map(function (s) {
+      return '<div><b>' + esc(s.v) + '</b><span>' + esc(s.k) + '</span></div>';
+    }).join('');
+
+    var pfs = b.portfolios.map(function (p) {
+      return '<article class="pf">' +
+        '<div class="pf-h"><span class="pf-tool">' + esc(p.tool) + '</span><span class="pf-ind">' + esc(p.industry) + '</span></div>' +
+        '<p class="pf-line">구축 툴 · ' + esc(p.stack) + '</p>' +
+        '<div class="pf-effect">' +
+          '<div><span>도입 전</span><b>' + esc(p.before) + '</b></div>' +
+          '<div><span>도입 후</span><b>' + esc(p.after) + '</b></div>' +
+        '</div>' +
+        '<ul class="d-list pf-list">' + p.effects.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>' +
+        '<p class="pf-demo"><b>데모 확인</b>' + esc(p.demo) + '</p>' +
+      '</article>';
+    }).join('');
+
+    var rvs = b.reviews.map(function (r) {
+      return '<blockquote class="rv">' + esc(r.text) + '<cite>' + esc(r.who) + '</cite></blockquote>';
+    }).join('');
+
+    $('#builder-body').innerHTML = '' +
+      '<div class="bf-top">' +
+        '<span class="bf-avatar">' + esc(b.mark) + '</span>' +
+        '<div style="min-width:0">' +
+          '<div class="bf-name">' + esc(b.name) + '<span class="bf-handle">' + esc(b.handle) + '</span></div>' +
+          '<div class="bf-field">' + esc(b.field) + '</div>' +
+          '<div class="bf-meta">' + esc(b.entity) + ' · ' + esc(b.region) + ' · ' + esc(b.since) + '</div>' +
+        '</div>' +
+        badge +
+      '</div>' +
+      '<div class="bf-intro">' + esc(b.intro) + '</div>' +
+      '<div class="bf-hours"><b>연락 가능 시간</b> ' + esc(b.hours) + '</div>' +
+      '<div class="bf-block">' +
+        '<h4>신분인증 <span class="cnt">' + (b.level === 3 ? '3중 · 사업자' : '2중 · 개인 프리랜서') + '</span></h4>' +
+        '<div class="vf-list">' + vf + '</div>' +
+      '</div>' +
+      '<div class="bf-block">' +
+        '<h4>정량 신뢰 지표</h4>' +
+        '<div class="bf-stats">' + stats + '</div>' +
+        '<p class="bf-fine">선점검 통과율 = 샘플 10건 점검에서 의뢰인이 「점검 완료」를 승인한 비율</p>' +
+      '</div>' +
+      '<div class="bf-block">' +
+        '<h4>대표 AI 포트폴리오 <span class="cnt">' + b.portfolios.length + '건</span></h4>' +
+        pfs +
+      '</div>' +
+      '<div class="bf-block">' +
+        '<h4>의뢰인 한 줄 후기 <span class="cnt">' + b.reviews.length + '건</span></h4>' +
+        rvs +
+      '</div>' +
+      '<div class="notice"><b>이 빌더와 진행하면</b> — 공고에 「무료 샘플 10건 점검」 요청을 보내면 빌더가 자기 테스트 환경에서 먼저 돌려 봅니다. 결과를 확인하고 「점검 완료」를 승인한 뒤에 첫 달 구독료가 청구되고, 원본 코드와 의뢰인 실계정은 점검 단계에서 넘기지 않습니다.</div>';
+
+    $('#builder-note').textContent = '샘플 10건 점검 무료 · 승인 후 첫 달 구독료 · ' + (b.level === 3 ? '3중 인증' : '2중 인증');
+    closeAll();
+    openModal('modal-builder');
+  }
+
+  function prefillSample(b) {
+    var form = $('#post-form');
+    if (!form || !b) return;
+    var ag = findAgent(b.agent);
+    form.reset();
+    clearErrors(form);
+    form.elements.title.value = '무료 샘플 10건 점검 요청 · ' + b.name + ' (' + b.handle + ')';
+    form.elements.industry.value = '빌더 무료 점검 요청';
+    if (ag) {
+      form.elements.cat.value = ag.cat;
+      if (ag.monthly > 0) {
+        form.elements.pay.value = 'monthly';
+        form.elements.budget.value = ag.monthly;
+      } else {
+        form.elements.pay.value = 'once';
+        form.elements.budget.value = ag.once;
+      }
+      form.elements.tools.value = ag.tags.join(', ');
+      form.elements.desc.value = '「' + ag.name + '」 도입 전에 샘플 10건 점검을 요청합니다.\n' +
+        '점검 기준: ' + DEFAULT_CHECK + '\n' +
+        '확인하고 싶은 것: ';
+    }
+    syncSeg(form);
+    closeAll();
+    openModal('modal-post');
+    toast(b.name + ' 빌더에게 보낼 점검 요청서를 열었습니다. 내용 확인 후 등록해 주세요.');
   }
 
   function prefillPost(a) {
@@ -1944,6 +2371,13 @@ body.modal-open{overflow:hidden}
     if (agentBtn) {
       e.preventDefault();
       openAgentDetail(agentBtn.getAttribute('data-agent'));
+      return;
+    }
+
+    var builderBtn = e.target.closest('[data-builder]');
+    if (builderBtn) {
+      e.preventDefault();
+      openBuilderDetail(builderBtn.getAttribute('data-builder'));
       return;
     }
 
@@ -2232,6 +2666,9 @@ body.modal-open{overflow:hidden}
   });
   $('#agent-inquire-btn').addEventListener('click', function () {
     if (state.currentAgent) prefillPost(state.currentAgent);
+  });
+  $('#builder-sample-btn').addEventListener('click', function () {
+    if (state.currentBuilder) prefillSample(state.currentBuilder);
   });
 
   /* ---------- esc key ---------- */
