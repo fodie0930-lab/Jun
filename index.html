@@ -229,11 +229,14 @@ input,select,textarea{font-family:inherit;font-size:14px;color:#1F2937}
 .ai-verified{display:inline-flex;align-items:center;gap:3px;padding:2px 5px;border-radius:3px;background:#E9F7F1;color:#0E8A5F;font-size:10.5px;font-weight:800}
 .ai-card h3{font-size:14.5px;font-weight:800;color:#1E293B;letter-spacing:-.3px}
 .ai-builder{
-  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:6px;row-gap:1px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n n" "h g";
+  align-items:center;column-gap:6px;row-gap:1px;
   width:100%;margin-top:2px;padding:0;background:none;border:0;text-align:left;
   font-size:11.5px;color:#64748B;line-height:1.45;
 }
-.ai-builder .h{grid-column:1 / -1;font-size:10.5px;color:#A3ADBB;font-weight:600}
+.ai-builder .n{grid-area:n}
+.ai-builder .h{grid-area:h;font-size:10.5px;color:#A3ADBB;font-weight:600}
+.ai-builder .bf-go{grid-area:g;justify-self:end}
 .ai-builder .bf-go{
   padding:1px 4px;border-radius:3px;background:#EEF4FF;
   color:#2B66F6;font-size:10px;font-weight:800;
