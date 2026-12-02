@@ -1921,7 +1921,7 @@ body.modal-open{overflow:hidden}
       '<article class="spot">' +
         '<div class="spot-co">' + esc(j.company) + (j.industry ? ' · ' + esc(j.industry) : '') + '</div>' +
         '<h3><button class="link-title" type="button" data-job="' + esc(j.id) + '">' + esc(j.title) + '</button></h3>' +
-        '<div class="spot-tags">' + trackTagHtml(j) + (j.pay === 'monthly' ? '<span class="tag tag-check">점검 후 구독</span>' : '') + (j.tags || []).slice(0, 3).map(tagHtml).join('') + '</div>' +
+        '<div class="spot-tags">' + trackTagHtml(j) + (j.pay === 'monthly' ? '<span class="tag tag-check">' + (trackOf(j) === 'job' ? '단계별 검수' : '점검 후 구독') + '</span>' : '') + (j.tags || []).slice(0, 3).map(tagHtml).join('') + '</div>' +
         '<div class="spot-pay">' + priceLine(j) + '<span>' + payNote(j) + '</span></div>' +
         '<div class="spot-foot">' +
           '<span class="dday">마감 ' + esc(j.deadline) + '</span>' +
@@ -1952,7 +1952,7 @@ body.modal-open{overflow:hidden}
             '<button class="link-title" type="button" data-job="' + esc(j.id) + '">' + esc(j.title) + '</button>' +
             (j.hot ? '<span class="tag tag-hot">인기</span>' : '') +
           '</div>' +
-          '<div class="rtags">' + trackTagHtml(j) + (j.pay === 'monthly' ? '<span class="tag tag-check">점검 후 구독</span>' : '') + tags + '<span class="tag tag-cat">' + esc(j.cat) + '</span></div>' +
+          '<div class="rtags">' + trackTagHtml(j) + (j.pay === 'monthly' ? '<span class="tag tag-check">' + (trackOf(j) === 'job' ? '단계별 검수' : '점검 후 구독') + '</span>' : '') + tags + '<span class="tag tag-cat">' + esc(j.cat) + '</span></div>' +
           '<div class="rsub">' + esc(j.volume || '협의') + ' · 등록 ' + esc(j.posted) + '</div>' +
         '</div>' +
         '<div class="rpay"><b>' + priceLine(j) + '</b><span>' + payNote(j) + '</span></div>' +
