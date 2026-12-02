@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIKOREA | AI 구인·구직 포털</title>
-<meta name="description" content="사람 대신 일할 AI를 구하는 곳. AI 구함 공고를 올리면 검증된 AI 빌더가 지원하고, 안전정산으로 납품·검수·정산까지 진행합니다.">
+<meta name="description" content="사람 대신 일할 AI를 구하는 곳. AI 직무(Job)와 간단 자동화(Quick) 공고를 올리면 신분인증을 거친 AI 빌더가 지원하고, 안전정산으로 납품·검수·정산까지 진행합니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fodie0930-lab.github.io/Jun/">
 <meta property="og:title" content="AIKOREA | AI 구인·구직 포털">
-<meta property="og:description" content="선점검 후구독 · 3중 신분인증 기반 검증된 AI 에이전트 매칭 플랫폼">
+<meta property="og:description" content="AI 직무(Job)·간단 자동화(Quick) 투트랙 · 선점검 후구독 · L1~L3 휴먼 승인">
 <meta property="og:image" content="https://fodie0930-lab.github.io/Jun/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AIKOREA | AI 구인·구직 포털">
-<meta name="twitter:description" content="선점검 후구독 · 3중 신분인증 기반 검증된 AI 에이전트 매칭 플랫폼">
+<meta name="twitter:description" content="AI 직무(Job)·간단 자동화(Quick) 투트랙 · 선점검 후구독 · L1~L3 휴먼 승인">
 <meta name="twitter:image" content="https://fodie0930-lab.github.io/Jun/og-image.png">
 <style>
 /* ============ base ============ */
@@ -95,7 +95,9 @@ input,select,textarea{font-family:inherit;font-size:14px;color:#1F2937}
 .hd-acts{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
 
 .gnb{background:#fff;border-top:1px solid #EEF1F5}
-.gnb .wrap{display:flex;align-items:center;height:46px;gap:2px}
+.gnb .wrap{display:flex;align-items:center;height:46px;gap:2px;overflow-x:auto;scrollbar-width:none}
+.gnb .wrap::-webkit-scrollbar{display:none}
+.gnb button{white-space:nowrap}
 .gnb button{
   height:46px;display:inline-flex;align-items:center;padding:0 14px;
   background:none;border:0;border-bottom:2px solid transparent;
@@ -105,6 +107,9 @@ input,select,textarea{font-family:inherit;font-size:14px;color:#1F2937}
 .gnb button.on{color:#2B66F6;border-bottom-color:#2B66F6}
 .gnb .stat{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;color:#94A3B8;padding-right:2px}
 .gnb .stat .dot{width:6px;height:6px;border-radius:50%;background:#22C55E;display:inline-block}
+.demo-bar{background:#FFFBEB;border-bottom:1px solid #FDE68A;color:#92400E;font-size:12px;line-height:1.55;text-align:center;padding:7px 14px}
+.demo-bar b{font-weight:800;color:#78350F}
+.demo-bar a{color:#B45309;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 
 /* ============ layout ============ */
 .main-col{min-width:0}
@@ -128,6 +133,11 @@ input,select,textarea{font-family:inherit;font-size:14px;color:#1F2937}
 .chip .cnt{font-size:11px;color:#94A3B8}
 .chip[aria-pressed="true"]{background:#EAF1FF;border-color:#9DBCFB;color:#1B4FD8;font-weight:700}
 .chip[aria-pressed="true"] .cnt{color:#2B66F6}
+.chip .tr{display:inline-flex;align-items:center;height:17px;padding:0 5px;border-radius:3px;font-size:10px;font-weight:800;letter-spacing:.2px;border:1px solid transparent}
+.chip .tr-job{background:#EEF4FF;border-color:#D6E4FF;color:#1B4FD8}
+.chip .tr-quick{background:#FFF7E8;border-color:#FDE5BC;color:#B45309}
+.chip[aria-pressed="true"] .tr-job{background:#2B66F6;border-color:#2B66F6;color:#fff}
+.chip[aria-pressed="true"] .tr-quick{background:#D97706;border-color:#D97706;color:#fff}
 .f-sort{margin-left:auto;display:flex;align-items:center;gap:8px;padding-top:4px}
 .f-sort select{
   height:32px;border:1px solid #CBD5E1;border-radius:4px;background:#fff;
@@ -157,6 +167,9 @@ input,select,textarea{font-family:inherit;font-size:14px;color:#1F2937}
 .tag-cat{background:#EEF4FF;border-color:#D6E4FF;color:#2B66F6;font-weight:700}
 .tag-hot{background:#FFF1F1;border-color:#FFD7D7;color:#E5484D;font-weight:700}
 .tag-check{background:#ECFDF5;border-color:#BBF7D0;color:#047857;font-weight:700}
+.tag-job{background:#EEF4FF;border-color:#D6E4FF;color:#1B4FD8;font-weight:800}
+.tag-quick{background:#FFF7E8;border-color:#FDE5BC;color:#B45309;font-weight:800}
+.tag-demo{background:#F1F5F9;border-color:#E2E8F0;color:#64748B;font-weight:700}
 .dday{color:#E5484D;font-weight:800;font-size:12px;letter-spacing:-.2px}
 
 /* ============ spotlight ============ */
@@ -340,6 +353,8 @@ input,select,textarea{font-family:inherit;font-size:14px;color:#1F2937}
 .card-h h3{font-size:14px;font-weight:800;color:#1E293B;letter-spacing:-.3px}
 .card-h .live{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:#E5484D}
 .card-h .live i{width:5px;height:5px;border-radius:50%;background:#E5484D;display:inline-block}
+.card-h .live.demo{color:#94A3B8}
+.card-h .live.demo i{background:#CBD5E1}
 .badge-pre{display:inline-flex;align-items:center;height:19px;padding:0 7px;border:1px solid #BBF7D0;border-radius:3px;background:#ECFDF5;color:#047857;font-size:10.5px;font-weight:800;white-space:nowrap}
 .card-b{padding:12px 16px 16px}
 
@@ -451,6 +466,23 @@ body.modal-open{overflow:hidden}
 .seg .d{font-size:11.5px;color:#94A3B8;line-height:1.45}
 .seg label.is-checked{border-color:#2B66F6;background:#F5F9FF}
 .seg label.is-checked .t{color:#1B4FD8}
+.track-guide{margin-top:2px;border:1px solid #DCE7FA;background:#F5F9FF;border-radius:4px;padding:10px 12px;font-size:11.5px;color:#4B5563;line-height:1.68}
+.track-guide b{color:#1B4FD8}
+.track-guide .lv{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:3px;background:#fff;border:1px solid #D6E4FF;color:#1B4FD8;font-size:10.5px;font-weight:800;margin-left:2px;vertical-align:1px}
+.track-guide.quick{border-color:#FDE5BC;background:#FFFBF2}
+.track-guide.quick b{color:#B45309}
+.track-guide.quick .lv{border-color:#FDE5BC;color:#B45309}
+.lv-table{border:1px solid #EEF1F5;border-radius:4px;margin-top:10px;overflow:hidden}
+.lv-row{display:grid;grid-template-columns:40px minmax(0,1fr) 96px;gap:8px;align-items:center;padding:8px 11px;font-size:11.5px;color:#64748B;background:#fff;border-bottom:1px solid #F4F6F9;line-height:1.55}
+.lv-row:last-child{border-bottom:0}
+.lv-row b{color:#334155;font-weight:800}
+.lv-row .lv-no{display:inline-grid;place-items:center;width:28px;height:19px;border-radius:3px;background:#EEF4FF;color:#2B66F6;font-weight:800;font-size:10.5px}
+.lv-row .who{color:#94A3B8;font-size:10.5px;text-align:right;font-weight:700}
+.lv-row.out{background:#FFF6F6}
+.lv-row.out .lv-no{background:#FFE8E8;color:#E5484D}
+.lv-row.out b{color:#C53030}
+.safe-box{margin-top:9px;border:1px solid #FFE1E1;background:#FFF8F8;border-radius:4px;padding:10px 12px;font-size:11.5px;color:#7A4B4B;line-height:1.65}
+.safe-box b{color:#C53030}
 
 /* detail */
 .d-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -632,13 +664,16 @@ body.modal-open{overflow:hidden}
   <nav class="gnb" id="gnb" aria-label="주요 메뉴">
     <div class="wrap">
       <button type="button" class="on" data-nav="board">AI 구함 공고</button>
+      <button type="button" data-nav="track-job">AI 직무(Job)</button>
+      <button type="button" data-nav="track-quick">간단 자동화(Quick)</button>
       <button type="button" data-nav="agents">바로 쓰는 AI 툴</button>
       <button type="button" data-nav="monthly">월 구독형</button>
       <button type="button" data-nav="once">1회성 구축</button>
       <button type="button" data-open="modal-escrow">선점검 후구독 안내</button>
-      <div class="stat"><span class="dot"></span><span id="gnb-stat">공고 8건 · 빌더 41명 활동 중</span></div>
+      <div class="stat"><span class="dot"></span><span id="gnb-stat">공고 8건 · Job 4 · Quick 4</span></div>
     </div>
   </nav>
+  <div class="demo-bar"><b>시연용 데모</b> · 공고·빌더 프로필·평점·도입 실적은 모두 샘플 데이터입니다. 실제 결제·계약·정산은 이뤄지지 않습니다. <a href="#demo-notice">자세히</a></div>
 </header>
 
 <!-- ================= main ================= -->
@@ -649,6 +684,14 @@ body.modal-open{overflow:hidden}
 
     <!-- filters -->
     <div class="filters" id="filters">
+      <div class="f-row">
+        <span class="f-label">트랙</span>
+        <div class="chips" id="track-chips" role="group" aria-label="진행 트랙">
+          <button class="chip" type="button" data-track="all" aria-pressed="true">전체 <span class="cnt" data-track-count="all"></span></button>
+          <button class="chip" type="button" data-track="job" aria-pressed="false"><span class="tr tr-job">Job</span> AI 직무 <span class="cnt" data-track-count="job"></span></button>
+          <button class="chip" type="button" data-track="quick" aria-pressed="false"><span class="tr tr-quick">Quick</span> 간단 자동화 <span class="cnt" data-track-count="quick"></span></button>
+        </div>
+      </div>
       <div class="f-row">
         <span class="f-label">직무</span>
         <div class="chips" id="cat-chips" role="group" aria-label="직무 카테고리">
@@ -684,7 +727,7 @@ body.modal-open{overflow:hidden}
     <section class="sec" id="board">
       <div class="sec-head">
         <h2>주목할 만한 AI 구함 공고</h2>
-        <span class="desc">구독료 입금 전 샘플 점검부터 · 마감 임박순</span>
+        <span class="desc">시연용 샘플 공고 · 입금 전 샘플 점검부터 · 마감 임박순</span>
         <button class="more" type="button" data-scroll="#job-list">
           전체 공고 보기
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg>
@@ -696,28 +739,28 @@ body.modal-open{overflow:hidden}
         <article class="spot">
           <div class="spot-co">(주)하루브랜드 · 마케팅 대행</div>
           <h3><button class="link-title" type="button" data-job="j1">인스타 카드뉴스 매일 자동 발행해 주실 AI 구합니다</button></h3>
-          <div class="spot-tags"><span class="tag">카드뉴스</span><span class="tag">n8n</span><span class="tag">Canva</span></div>
+          <div class="spot-tags"><span class="tag tag-job">Job</span><span class="tag">카드뉴스</span><span class="tag">n8n</span><span class="tag">Canva</span></div>
           <div class="spot-pay">월 35만원<span>월 구독</span></div>
           <div class="spot-foot"><span class="dday">마감 D-5</span><span>지원 6건</span><button class="btn btn-sm btn-blue-line" type="button" data-apply="j1">즉시지원</button></div>
         </article>
         <article class="spot">
           <div class="spot-co">스마트스토어 오후세시 · 온라인 쇼핑몰</div>
           <h3><button class="link-title" type="button" data-job="j2">스마트스토어 반복 문의 자동응답 (하루 80건 처리)</button></h3>
-          <div class="spot-tags"><span class="tag">채널톡</span><span class="tag">카카오</span><span class="tag">CS</span></div>
+          <div class="spot-tags"><span class="tag tag-quick">Quick</span><span class="tag">채널톡</span><span class="tag">카카오</span><span class="tag">CS</span></div>
           <div class="spot-pay">월 29만원<span>월 구독</span></div>
           <div class="spot-foot"><span class="dday">마감 D-3</span><span>지원 9건</span><button class="btn btn-sm btn-blue-line" type="button" data-apply="j2">즉시지원</button></div>
         </article>
         <article class="spot">
           <div class="spot-co">(주)한결푸드 · 식자재 유통</div>
           <h3><button class="link-title" type="button" data-job="j3">거래처 세금계산서 수집·월말 정산 자동화</button></h3>
-          <div class="spot-tags"><span class="tag">Python</span><span class="tag">홈택스</span><span class="tag">엑셀</span></div>
+          <div class="spot-tags"><span class="tag tag-job">Job</span><span class="tag">Python</span><span class="tag">홈택스</span><span class="tag">엑셀</span></div>
           <div class="spot-pay">1회성 180만원<span>총액 결제</span></div>
           <div class="spot-foot"><span class="dday">마감 D-7</span><span>지원 3건</span><button class="btn btn-sm btn-blue-line" type="button" data-apply="j3">즉시지원</button></div>
         </article>
         <article class="spot">
           <div class="spot-co">(주)바른생활 · 생활용품 브랜드</div>
           <h3><button class="link-title" type="button" data-job="j4">경쟁사 가격 매일 수집해서 슬랙으로 받기</button></h3>
-          <div class="spot-tags"><span class="tag">크롤링</span><span class="tag">Slack</span><span class="tag">시트</span></div>
+          <div class="spot-tags"><span class="tag tag-quick">Quick</span><span class="tag">크롤링</span><span class="tag">Slack</span><span class="tag">시트</span></div>
           <div class="spot-pay">월 25만원<span>월 구독</span></div>
           <div class="spot-foot"><span class="dday">마감 D-4</span><span>지원 5건</span><button class="btn btn-sm btn-blue-line" type="button" data-apply="j4">즉시지원</button></div>
         </article>
@@ -729,7 +772,7 @@ body.modal-open{overflow:hidden}
       <div class="sec-head">
         <h2>실시간 AI 구함</h2>
         <span class="cnt" id="board-count">총 8건</span>
-        <span class="desc">신규 등록 순 · 지원 무료 · 점검 완료 후 구독료</span>
+        <span class="desc">시연용 샘플 · 신규 등록 순 · 지원 무료</span>
         <button class="more" type="button" data-open="modal-post">공고 등록</button>
       </div>
 
@@ -748,18 +791,18 @@ body.modal-open{overflow:hidden}
             <div class="co"><span class="co-name">(주)하루브랜드</span><span class="co-sub">마케팅 대행</span></div>
             <div class="rmain">
               <div class="rtitle"><button class="link-title" type="button" data-job="j1">인스타 카드뉴스 매일 자동 발행해 주실 AI 구합니다</button></div>
-              <div class="rtags"><span class="tag">카드뉴스</span><span class="tag">n8n</span><span class="tag">Canva</span><span class="tag tag-cat">마케팅·콘텐츠</span></div>
+              <div class="rtags"><span class="tag tag-job">Job</span><span class="tag">카드뉴스</span><span class="tag">n8n</span><span class="tag">Canva</span><span class="tag tag-cat">마케팅·콘텐츠</span></div>
               <div class="rsub">하루 1회 · 5장</div>
             </div>
             <div class="rpay"><b>월 35만원</b><span>월 구독</span></div>
-            <div class="rmeta"><span class="term">납기 5일 이내</span><span class="dday">D-5</span><span>지원 6건</span></div>
+            <div class="rmeta"><span class="term">납기 1주 이내</span><span class="dday">D-5</span><span>지원 6건</span></div>
             <div class="racts"><button class="btn btn-sm btn-line" type="button" data-job="j1">상세보기</button><button class="btn btn-sm btn-blue" type="button" data-apply="j1">지원하기</button></div>
           </li>
           <li class="job-row">
             <div class="co"><span class="co-name">스마트스토어 오후세시</span><span class="co-sub">온라인 쇼핑몰</span></div>
             <div class="rmain">
               <div class="rtitle"><button class="link-title" type="button" data-job="j2">스마트스토어 반복 문의 자동응답 (하루 80건 처리)</button></div>
-              <div class="rtags"><span class="tag">채널톡</span><span class="tag">카카오</span><span class="tag">CS</span><span class="tag tag-cat">CS·예약</span></div>
+              <div class="rtags"><span class="tag tag-quick">Quick</span><span class="tag">채널톡</span><span class="tag">카카오</span><span class="tag">CS</span><span class="tag tag-cat">CS·예약</span></div>
               <div class="rsub">하루 80건</div>
             </div>
             <div class="rpay"><b>월 29만원</b><span>월 구독</span></div>
@@ -770,7 +813,7 @@ body.modal-open{overflow:hidden}
             <div class="co"><span class="co-name">(주)한결푸드</span><span class="co-sub">식자재 유통</span></div>
             <div class="rmain">
               <div class="rtitle"><button class="link-title" type="button" data-job="j3">거래처 세금계산서 수집·월말 정산 자동화</button></div>
-              <div class="rtags"><span class="tag">Python</span><span class="tag">홈택스</span><span class="tag">엑셀</span><span class="tag tag-cat">엑셀·정산</span></div>
+              <div class="rtags"><span class="tag tag-job">Job</span><span class="tag">Python</span><span class="tag">홈택스</span><span class="tag">엑셀</span><span class="tag tag-cat">엑셀·정산</span></div>
               <div class="rsub">월 1회 · 40개 거래처</div>
             </div>
             <div class="rpay"><b>1회성 180만원</b><span>총액 결제</span></div>
@@ -781,7 +824,7 @@ body.modal-open{overflow:hidden}
             <div class="co"><span class="co-name">(주)바른생활</span><span class="co-sub">생활용품 브랜드</span></div>
             <div class="rmain">
               <div class="rtitle"><button class="link-title" type="button" data-job="j4">경쟁사 가격 매일 수집해서 슬랙으로 받기</button></div>
-              <div class="rtags"><span class="tag">크롤링</span><span class="tag">Slack</span><span class="tag">시트</span><span class="tag tag-cat">데이터·리서치</span></div>
+              <div class="rtags"><span class="tag tag-quick">Quick</span><span class="tag">크롤링</span><span class="tag">Slack</span><span class="tag">시트</span><span class="tag tag-cat">데이터·리서치</span></div>
               <div class="rsub">하루 1회 · 5개 상품</div>
             </div>
             <div class="rpay"><b>월 25만원</b><span>월 구독</span></div>
@@ -792,7 +835,7 @@ body.modal-open{overflow:hidden}
             <div class="co"><span class="co-name">개인 의뢰 · 김**</span><span class="co-sub">상가 임대</span></div>
             <div class="rmain">
               <div class="rtitle"><button class="link-title" type="button" data-job="j5">상가 임대 매물 조건 모니터링 봇</button></div>
-              <div class="rtags"><span class="tag">네이버부동산</span><span class="tag">중복제거</span><span class="tag">카카오톡</span><span class="tag tag-cat">데이터·리서치</span></div>
+              <div class="rtags"><span class="tag tag-quick">Quick</span><span class="tag">네이버부동산</span><span class="tag">중복제거</span><span class="tag">카카오톡</span><span class="tag tag-cat">데이터·리서치</span></div>
               <div class="rsub">하루 2회</div>
             </div>
             <div class="rpay"><b>1회성 90만원</b><span>총액 결제</span></div>
@@ -803,18 +846,18 @@ body.modal-open{overflow:hidden}
             <div class="co"><span class="co-name">유튜브 채널 주말농장</span><span class="co-sub">1인 미디어</span></div>
             <div class="rmain">
               <div class="rtitle"><button class="link-title" type="button" data-job="j6">롱폼 영상 → 쇼츠 5개 컷편집·자막 자동화</button></div>
-              <div class="rtags"><span class="tag">Whisper</span><span class="tag">FFmpeg</span><span class="tag">자막</span><span class="tag tag-cat">마케팅·콘텐츠</span></div>
+              <div class="rtags"><span class="tag tag-job">Job</span><span class="tag">Whisper</span><span class="tag">FFmpeg</span><span class="tag">자막</span><span class="tag tag-cat">마케팅·콘텐츠</span></div>
               <div class="rsub">주 1회 · 쇼츠 5개</div>
             </div>
             <div class="rpay"><b>1회성 120만원</b><span>총액 결제</span></div>
-            <div class="rmeta"><span class="term">납기 6일 이내</span><span class="dday">D-8</span><span>지원 7건</span></div>
+            <div class="rmeta"><span class="term">납기 1주 이내</span><span class="dday">D-8</span><span>지원 7건</span></div>
             <div class="racts"><button class="btn btn-sm btn-line" type="button" data-job="j6">상세보기</button><button class="btn btn-sm btn-blue" type="button" data-apply="j6">지원하기</button></div>
           </li>
           <li class="job-row">
             <div class="co"><span class="co-name">미소한의원</span><span class="co-sub">의원·병원</span></div>
             <div class="rmain">
               <div class="rtitle"><button class="link-title" type="button" data-job="j7">지점 예약 문의 카카오톡 자동응답 (3개 지점)</button><span class="tag tag-hot">인기</span></div>
-              <div class="rtags"><span class="tag">카카오톡</span><span class="tag">예약</span><span class="tag">FAQ</span><span class="tag tag-cat">CS·예약</span></div>
+              <div class="rtags"><span class="tag tag-quick">Quick</span><span class="tag">카카오톡</span><span class="tag">예약</span><span class="tag">FAQ</span><span class="tag tag-cat">CS·예약</span></div>
               <div class="rsub">하루 60건 · 3개 지점</div>
             </div>
             <div class="rpay"><b>월 22만원</b><span>월 구독</span></div>
@@ -825,7 +868,7 @@ body.modal-open{overflow:hidden}
             <div class="co"><span class="co-name">(주)에이블컴퍼니</span><span class="co-sub">광고 대행</span></div>
             <div class="rmain">
               <div class="rtitle"><button class="link-title" type="button" data-job="j8">광고비 정산 시트 매월 자동 생성 (플랫폼 3곳)</button></div>
-              <div class="rtags"><span class="tag">메타</span><span class="tag">구글</span><span class="tag">시트</span><span class="tag tag-cat">엑셀·정산</span></div>
+              <div class="rtags"><span class="tag tag-job">Job</span><span class="tag">메타</span><span class="tag">구글</span><span class="tag">시트</span><span class="tag tag-cat">엑셀·정산</span></div>
               <div class="rsub">월 1회 · 계정 12개</div>
             </div>
             <div class="rpay"><b>1회성 65만원</b><span>총액 결제</span></div>
@@ -845,8 +888,8 @@ body.modal-open{overflow:hidden}
     <!-- agents -->
     <section class="sec" id="agents">
       <div class="sec-head">
-        <h2>바로 채용 가능한 검증 AI</h2>
-        <span class="desc">데모를 직접 실행해 확인한 AI만 · 빌더 이름을 누르면 이력서·신분인증</span>
+        <h2>바로 채용 가능한 AI 툴</h2>
+        <span class="desc">시연용 샘플 프로필 · 빌더 이름을 누르면 이력서·신분인증</span>
         <button class="more" type="button" data-open="modal-register">
           내 AI 등록
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg>
@@ -918,8 +961,8 @@ body.modal-open{overflow:hidden}
     <!-- top5 -->
     <div class="card">
       <div class="card-h">
-        <h3>실시간 많이 찾는 AI 업무 TOP 5</h3>
-        <span class="live"><i></i>LIVE</span>
+        <h3>많이 찾는 AI 업무 TOP 5</h3>
+        <span class="live demo"><i></i>DEMO</span>
       </div>
       <ul class="top5" style="margin-top:8px;padding-bottom:4px">
         <li><button type="button" data-q="카드뉴스"><span class="no">1</span><span class="kw">인스타 카드뉴스</span><span class="arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg></span></button></li>
@@ -932,7 +975,7 @@ body.modal-open{overflow:hidden}
 
     <!-- safety rules -->
     <div class="card">
-      <div class="card-h"><h3>선점검 후구독 룰</h3><span class="badge-pre">필수</span></div>
+      <div class="card-h"><h3>선점검 후구독 · 안전 기준</h3><span class="badge-pre">필수</span></div>
       <div class="card-b" style="padding-top:8px">
         <div class="rule">
           <span class="n">1</span>
@@ -945,6 +988,10 @@ body.modal-open{overflow:hidden}
         <div class="rule">
           <span class="n">3</span>
           <div><b>48시간 미수정 시 일할 환불</b>월 구독 중 장애가 48시간 안에 고쳐지지 않으면 남은 일수를 일할 계산해 돌려드립니다.</div>
+        </div>
+        <div class="rule">
+          <span class="n">4</span>
+          <div><b>L1~L3만 · 비가역 작업 휴먼 승인</b>결제·외부 발송·삭제·세금계산서 발행처럼 되돌릴 수 없는 작업은 담당자 승인 없이 실행하지 않습니다. 완전 자율(L4) 에이전트는 제외합니다.</div>
         </div>
       </div>
       <div class="card-foot">
@@ -960,6 +1007,7 @@ body.modal-open{overflow:hidden}
       <div class="info-list">
         <button type="button" data-open="modal-escrow"><span><span class="dot">●</span>선점검 후구독 진행 순서</span></button>
         <button type="button" data-open="modal-escrow"><span><span class="dot">●</span>입금 전 점검 기준(샘플 10건)</span></button>
+        <button type="button" data-open="modal-escrow"><span><span class="dot">●</span>AI 수준(L1~L3)·휴먼 승인 기준</span></button>
         <button type="button" data-open="modal-escrow"><span><span class="dot">●</span>장애 48시간·일할 환불 기준</span></button>
         <button type="button" data-open="modal-register"><span><span class="dot">●</span>빌더 등록·검증 기준</span></button>
         <button type="button" data-toast="데모 화면입니다. 실제 결제·계약은 이뤄지지 않습니다."><span><span class="dot" style="color:#94A3B8">●</span>데모 이용 안내</span></button>
@@ -979,10 +1027,10 @@ body.modal-open{overflow:hidden}
       <button type="button" data-toast="고객센터는 평일 09:00~18:00 운영합니다. (데모)">고객센터</button>
       <button type="button" id="demo-reset" style="color:#94A3B8;font-weight:400">데모 데이터 초기화</button>
     </div>
-    <div class="foot-info">
-      <b>AIKOREA</b> · AI 구인·구직 포털 (데모 화면)<br>
+    <div class="foot-info" id="demo-notice">
+      <b>AIKOREA</b> · AI 구인·구직 포털 (시연용 데모)<br>
       서울특별시 강남구 테헤란로 000 · 대표 02-0000-0000 · 사업자등록번호 000-00-00000<br>
-      이 화면은 서비스 소개용 데모입니다. 실제 결제·계약·정산은 이뤄지지 않으며, 등록한 공고는 이 브라우저에만 저장됩니다.
+      이 화면은 서비스 소개용 데모입니다. 공고 8건과 빌더 4명의 프로필·평점·도입 실적은 모두 시연용 샘플 데이터이며, 실제 결제·계약·정산은 이뤄지지 않습니다. 이 브라우저에서 등록한 공고는 이 브라우저에만 저장됩니다.
     </div>
   </div>
 </footer>
@@ -995,7 +1043,7 @@ body.modal-open{overflow:hidden}
       <div>
         <p class="eyebrow">의뢰인 · AI 구함 등록</p>
         <h3 id="post-title">AI 구인 공고 올리기</h3>
-        <p class="sub">1분이면 끝납니다. 등록 후 평균 5명의 빌더가 지원하고, 구독료는 점검 완료 승인 후에 청구됩니다.</p>
+        <p class="sub">1분이면 끝납니다. AI 직무(Job)는 1~4주 맞춤 제작, 간단 자동화(Quick)는 1~5일 단일 업무입니다. 등록 후 평균 5명의 빌더가 지원합니다.</p>
       </div>
       <button class="x-btn" type="button" data-close aria-label="닫기">✕</button>
     </div>
@@ -1006,6 +1054,23 @@ body.modal-open{overflow:hidden}
             <label for="p-title">업무 제목 <em>*</em></label>
             <input id="p-title" name="title" type="text" maxlength="60" placeholder="예: 인스타 카드뉴스 매일 자동 발행" data-required>
             <p class="err">업무 제목을 입력해 주세요.</p>
+          </div>
+
+          <div class="field full">
+            <label>진행 트랙 <em>*</em></label>
+            <div class="seg" id="post-track-seg">
+              <label class="is-checked">
+                <input type="radio" name="track" value="job" checked>
+                <span class="t">AI 직무 (Job)</span>
+                <span class="d">1~4주 맞춤 제작 · 사전 데모 → 마일스톤 → 실데이터 파일럿 검수</span>
+              </label>
+              <label>
+                <input type="radio" name="track" value="quick">
+                <span class="t">간단 자동화 (Quick)</span>
+                <span class="d">1~5일 단일 업무 · 선점검 후 월 구독</span>
+              </label>
+            </div>
+            <div class="track-guide" id="track-guide"></div>
           </div>
 
           <div class="field">
@@ -1091,9 +1156,10 @@ body.modal-open{overflow:hidden}
           <div class="field">
             <label for="p-term">희망 납기</label>
             <select id="p-term" name="term">
-              <option>3일 이내</option>
               <option selected>1주 이내</option>
               <option>2주 이내</option>
+              <option>3주 이내</option>
+              <option>4주 이내</option>
               <option>일정 협의</option>
             </select>
           </div>
@@ -1123,7 +1189,7 @@ body.modal-open{overflow:hidden}
         </div>
       </div>
       <div class="modal-f">
-        <span class="note">등록 무료 · 샘플 점검 OK 후 첫 달 구독료</span>
+        <span class="note">등록 무료 · 트랙별 점검·검수 후 결제</span>
         <button class="btn btn-md btn-ghost" type="button" data-close>취소</button>
         <button class="btn btn-md btn-blue" type="submit">공고 등록하기</button>
       </div>
@@ -1248,7 +1314,7 @@ body.modal-open{overflow:hidden}
       <div>
         <p class="eyebrow">AI 빌더</p>
         <h3 id="register-title">내 AI 등록하기</h3>
-        <p class="sub">등록비 무료. 검증 통과 후 '바로 채용 가능한 검증 AI'에 노출됩니다.</p>
+        <p class="sub">등록비 무료. 검증 통과 후 '바로 채용 가능한 AI 툴'에 노출됩니다.</p>
       </div>
       <button class="x-btn" type="button" data-close aria-label="닫기">✕</button>
     </div>
@@ -1348,7 +1414,7 @@ body.modal-open{overflow:hidden}
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="agent-modal-title">
     <div class="modal-h">
       <div>
-        <p class="eyebrow">검증된 AI</p>
+        <p class="eyebrow">AI 툴 상세 · 시연용 샘플</p>
         <h3 id="agent-modal-title">AI 상세</h3>
       </div>
       <button class="x-btn" type="button" data-close aria-label="닫기">✕</button>
@@ -1391,7 +1457,7 @@ body.modal-open{overflow:hidden}
       <div>
         <p class="eyebrow">구독 진행 절차</p>
         <h3 id="escrow-title">선점검 후구독 &amp; 안전정산 안내</h3>
-        <p class="sub">구독료는 결과물을 먼저 점검하고 승인한 뒤에 입금합니다.</p>
+        <p class="sub">간단 자동화(Quick)는 선점검 후구독, AI 직무(Job)는 단계별 검수로 진행합니다.</p>
       </div>
       <button class="x-btn" type="button" data-close aria-label="닫기">✕</button>
     </div>
@@ -1425,12 +1491,41 @@ body.modal-open{overflow:hidden}
         </div>
       </div>
 
+      <div class="d-sec">
+        <h4>AI 직무(Job) 트랙은 이렇게 진행합니다</h4>
+        <div class="step">
+          <span class="no">1</span>
+          <div><h4>사전 데모로 범위 합의</h4><p>1~4주 맞춤 제작 전에, 빌더가 비슷한 업무를 <b>샘플 데이터로 시연</b>합니다. 업무 범위·판단 규칙·연동 시스템·제외 범위를 이 단계에서 확정합니다.</p></div>
+        </div>
+        <div class="step">
+          <span class="no">2</span>
+          <div><h4>마일스톤 단위 검수</h4><p>제작을 한 번에 넘기지 않고 <b>중간 결과물 단위로 검수·승인</b>합니다. 승인 전에는 다음 단계로 넘어가지 않으며, 단계별 범위와 비용을 계약에 명시합니다.</p></div>
+        </div>
+        <div class="step">
+          <span class="no">3</span>
+          <div><h4>실데이터 파일럿 검수 → 정식 배치</h4><p>의뢰인 데이터로 <b>파일럿 기간</b>을 돌려 결과를 검수한 뒤 정식 업무에 배치합니다. 파일럿 기준을 통과하지 못하면 정식 전환·잔금 청구를 하지 않습니다.</p></div>
+        </div>
+      </div>
+
+      <div class="d-sec">
+        <h4>AI 에이전트 수준 · 휴먼 승인 원칙</h4>
+        <div class="lv-table">
+          <div class="lv-row"><span class="lv-no">L1</span><div><b>규칙 기반 자동화</b> — 조건 분기·데이터 이동</div><span class="who">Quick</span></div>
+          <div class="lv-row"><span class="lv-no">L2</span><div><b>LLM 보조 업무</b> — 분류·요약·초안 작성, 사람이 최종 승인</div><span class="who">Quick / Job</span></div>
+          <div class="lv-row"><span class="lv-no">L3</span><div><b>도구 사용 에이전트</b> — 검색·DB·메일 연동, 조건 판단, <b>저위험 범위의 제한적 실행</b></div><span class="who">Job</span></div>
+          <div class="lv-row out"><span class="lv-no">L4</span><div><b>완전 자율 실행</b> — 등록·매칭에서 제외</div><span class="who">제외</span></div>
+        </div>
+        <div class="safe-box"><b>결제·외부 발송·삭제·세금계산서 발행</b>처럼 되돌릴 수 없는 작업은 반드시 담당자(휴먼) 승인 구간을 거칩니다. 자율 실행은 저위험·가역 작업에만 허용하며, 승인 없이 외부로 나가는 발송은 하지 않습니다.</div>
+      </div>
+
       <div class="notice">
         <b>운영 기준</b><br>
         · <b>선점검 후구독</b> — 점검 통과 전에는 구독료를 청구하지 않습니다.<br>
         · <b>원본·실계정 보호</b> — 점검은 빌더 테스트 환경과 샘플 데이터로만 진행합니다.<br>
         · <b>48시간 미수정 시 일할 환불</b> — 남은 구독 일수를 일할 계산해 환불합니다.<br>
-        · <b>클라우드 실행 우선</b> — 의뢰인 PC를 켜 둬야 도는 자동화는 등록·승인하지 않습니다.
+        · <b>클라우드 실행 우선</b> — 의뢰인 PC를 켜 둬야 도는 자동화는 등록·승인하지 않습니다.<br>
+        · <b>L1~L3만</b> — 완전 자율(L4) 에이전트는 등록·매칭하지 않습니다.<br>
+        · <b>비가역 작업 휴먼 승인</b> — 결제·외부 발송·삭제·세금계산서는 담당자 승인 없이 실행하지 않습니다.
       </div>
     </div>
     <div class="modal-f">
@@ -1467,23 +1562,26 @@ body.modal-open{overflow:hidden}
 
   var STORAGE_KEY = 'aikorea.jobs.v2';
   var PAY_LABEL = { monthly: '월 구독', once: '1회성 구축' };
+  var TRACK_LABEL = { job: 'AI 직무', quick: '간단 자동화' };
+  var TRACK_TAG = { job: 'Job', quick: 'Quick' };
+  var LEVEL_BY_TRACK = { job: 'L2~L3', quick: 'L1~L2' };
   var DEFAULT_CHECK = '샘플 10건 통과율 90% 이상 · 응답 5초 이내';
   var CAT_LIST = ['마케팅·콘텐츠', '엑셀·정산', 'CS·예약', '데이터·리서치'];
 
   /* ---------- seed data ---------- */
   var SEED_JOBS = [
     {
-      id: 'j1', ts: 108, spot: true, cat: '마케팅·콘텐츠', pay: 'monthly', budget: 35,
+      id: 'j1', ts: 108, spot: true, track: 'job', level: 'L2~L3', cat: '마케팅·콘텐츠', pay: 'monthly', budget: 35,
       company: '(주)하루브랜드', industry: '마케팅 대행',
       title: '인스타 카드뉴스 매일 자동 발행해 주실 AI 구합니다',
       desc: '매일 아침 경제·부동산 이슈를 5장 카드뉴스로 만들어 인스타그램에 예약 발행하고 싶습니다. 브랜드 폰트와 컬러는 고정이고, 문구는 담당자가 최종 확인한 뒤 올리는 방식이면 됩니다. 지금은 디자이너가 매일 1시간씩 쓰고 있어요.',
       deliverables: ['매일 5장 카드뉴스 이미지 (1080×1350)', '인스타그램 예약 발행 자동화', '주간 성과 요약 (도달·저장)'],
       tools: 'n8n + GPT + Canva API', tags: ['카드뉴스', 'n8n', 'Canva'],
-      term: '5일 이내', volume: '하루 1회 · 5장',
+      term: '1주 이내', volume: '하루 1회 · 5장',
       deadline: 'D-5', applicants: 6, posted: '1시간 전'
     },
     {
-      id: 'j2', ts: 107, spot: true, cat: 'CS·예약', pay: 'monthly', budget: 29,
+      id: 'j2', ts: 107, spot: true, track: 'quick', level: 'L1~L2', cat: 'CS·예약', pay: 'monthly', budget: 29,
       company: '스마트스토어 오후세시', industry: '온라인 쇼핑몰',
       title: '스마트스토어 반복 문의 자동응답 (하루 80건 처리)',
       desc: '배송·교환·환불 문의가 하루 80건인데 같은 답변만 반복하고 있습니다. FAQ와 교환 규정을 학습시켜 답변 초안을 자동으로 만들고, 애매한 문의만 사람이 확인하는 구조로 바꾸고 싶어요. 채널톡을 쓰고 있습니다.',
@@ -1493,7 +1591,7 @@ body.modal-open{overflow:hidden}
       deadline: 'D-3', applicants: 9, posted: '3시간 전'
     },
     {
-      id: 'j3', ts: 106, spot: true, cat: '엑셀·정산', pay: 'once', budget: 180,
+      id: 'j3', ts: 106, spot: true, track: 'job', level: 'L2~L3', cat: '엑셀·정산', pay: 'once', budget: 180,
       company: '(주)한결푸드', industry: '식자재 유통',
       title: '거래처 세금계산서 수집·월말 정산 자동화',
       desc: '매달 말 40개 거래처 세금계산서를 홈택스에서 하나씩 내려받아 엑셀로 합치는 데 이틀이 걸립니다. 자동 수집과 금액 검증, 정산표 생성까지 한 번에 끝내고 싶습니다. 회계 프로그램은 더존을 씁니다.',
@@ -1503,7 +1601,7 @@ body.modal-open{overflow:hidden}
       deadline: 'D-7', applicants: 3, posted: '5시간 전'
     },
     {
-      id: 'j4', ts: 105, spot: true, cat: '데이터·리서치', pay: 'monthly', budget: 25,
+      id: 'j4', ts: 105, spot: true, track: 'quick', level: 'L1~L2', cat: '데이터·리서치', pay: 'monthly', budget: 25,
       company: '(주)바른생활', industry: '생활용품 브랜드',
       title: '경쟁사 가격 매일 수집해서 슬랙으로 받기',
       desc: '쿠팡·네이버·자사몰 5개 상품의 가격을 매일 아침 확인해서 슬랙으로 받고 싶습니다. 가격이 5% 이상 떨어지면 그때 바로 알림이 오면 좋겠고, 주간 변동표도 엑셀로 정리되면 합니다.',
@@ -1513,7 +1611,7 @@ body.modal-open{overflow:hidden}
       deadline: 'D-4', applicants: 5, posted: '어제'
     },
     {
-      id: 'j5', ts: 104, spot: false, cat: '데이터·리서치', pay: 'once', budget: 90,
+      id: 'j5', ts: 104, spot: false, track: 'quick', level: 'L1~L2', cat: '데이터·리서치', pay: 'once', budget: 90,
       company: '개인 의뢰 · 김**', industry: '상가 임대',
       title: '상가 임대 매물 조건 모니터링 봇',
       desc: '상가 임대 매물 중 보증금 1억 이하, 권리금 3천 이하, 1층 조건만 골라서 카카오톡으로 받고 싶습니다. 같은 매물이 여러 사이트에 중복으로 올라오니 걸러 주는 것도 필요해요.',
@@ -1523,17 +1621,17 @@ body.modal-open{overflow:hidden}
       deadline: 'D-6', applicants: 2, posted: '어제'
     },
     {
-      id: 'j6', ts: 103, spot: false, cat: '마케팅·콘텐츠', pay: 'once', budget: 120,
+      id: 'j6', ts: 103, spot: false, track: 'job', level: 'L2~L3', cat: '마케팅·콘텐츠', pay: 'once', budget: 120,
       company: '유튜브 채널 주말농장', industry: '1인 미디어',
       title: '롱폼 영상 → 쇼츠 5개 컷편집·자막 자동화',
       desc: '롱폼 영상 1개를 매주 쇼츠 5개로 잘라서 자막과 후킹 문구까지 넣고 싶어요. 템플릿은 저희 채널 스타일로 고정해 주세요. 지금은 편집자에게 편당 8만원을 주고 있습니다.',
       deliverables: ['롱폼 → 쇼츠 5개 자동 컷', '한글 자막 + 후킹 문구', '썸네일 3종'],
       tools: 'Whisper + FFmpeg + CapCut', tags: ['Whisper', 'FFmpeg', '자막'],
-      term: '6일 이내', volume: '주 1회 · 쇼츠 5개',
+      term: '1주 이내', volume: '주 1회 · 쇼츠 5개',
       deadline: 'D-8', applicants: 7, posted: '2일 전'
     },
     {
-      id: 'j7', ts: 102, spot: false, cat: 'CS·예약', pay: 'monthly', budget: 22,
+      id: 'j7', ts: 102, spot: false, track: 'quick', level: 'L1~L2', cat: 'CS·예약', pay: 'monthly', budget: 22,
       company: '미소한의원', industry: '의원·병원',
       title: '지점 예약 문의 카카오톡 자동응답 (3개 지점)',
       desc: '3개 지점 카카오톡 채널로 진료시간·주차·예약 문의가 하루 60건 들어옵니다. 지점별 진료시간과 예약 규칙이 달라서, 지점을 구분해 답변하고 예약 변경 건만 데스크로 넘기는 구성이 필요합니다.',
@@ -1543,7 +1641,7 @@ body.modal-open{overflow:hidden}
       deadline: 'D-2', applicants: 11, posted: '30분 전', hot: true
     },
     {
-      id: 'j8', ts: 101, spot: false, cat: '엑셀·정산', pay: 'once', budget: 65,
+      id: 'j8', ts: 101, spot: false, track: 'job', level: 'L2~L3', cat: '엑셀·정산', pay: 'once', budget: 65,
       company: '(주)에이블컴퍼니', industry: '광고 대행',
       title: '광고비 정산 시트 매월 자동 생성 (플랫폼 3곳)',
       desc: '메타·구글·네이버 광고 관리자에서 캠페인별 집행액을 내려받아 클라이언트별 정산 시트로 합치는 작업을 매달 하고 있습니다. 계정이 여러 개라 손으로 하면 반나절 걸립니다.',
@@ -1556,7 +1654,7 @@ body.modal-open{overflow:hidden}
 
   var SEED_AGENTS = [
     {
-      id: 'a1', mark: '카드', name: '카드뉴스봇 3.0', builder: '김도현 · 노코드 빌더',
+      id: 'a1', track: 'job', mark: '카드', name: '카드뉴스봇 3.0', builder: '김도현 · 노코드 빌더',
       cat: '마케팅·콘텐츠', monthly: 19, once: 49, setup: '3일', as: '30일 무상 수정',
       rating: 4.9, reviews: 42, clients: 23,
       desc: '브랜드 톤을 학습해 매일 5장 카드뉴스를 만들고 인스타그램 예약 발행까지 처리합니다.',
@@ -1564,7 +1662,7 @@ body.modal-open{overflow:hidden}
       tags: ['n8n', 'GPT', 'Canva']
     },
     {
-      id: 'a2', mark: 'CS', name: 'CS지킴이', builder: '박서연 · 챗봇 기획',
+      id: 'a2', track: 'quick', mark: 'CS', name: 'CS지킴이', builder: '박서연 · 챗봇 기획',
       cat: 'CS·예약', monthly: 15, once: 0, setup: '2일', as: '구독 기간 내 무제한 수정',
       rating: 4.8, reviews: 67, clients: 41,
       desc: 'FAQ를 학습해 문의 답변 초안을 만들고, 확신이 낮은 문의만 사람에게 넘깁니다.',
@@ -1572,7 +1670,7 @@ body.modal-open{overflow:hidden}
       tags: ['채널톡', '카카오', 'RAG']
     },
     {
-      id: 'a3', mark: '정산', name: '정산도사', builder: '이재훈 · 백엔드 개발',
+      id: 'a3', track: 'job', mark: '정산', name: '정산도사', builder: '이재훈 · 백엔드 개발',
       cat: '엑셀·정산', monthly: 9, once: 120, setup: '5일', as: '6개월 하자보수',
       rating: 4.7, reviews: 28, clients: 17,
       desc: '세금계산서 수집부터 금액 검증, 월말 정산 엑셀 생성까지 자동으로 돌립니다.',
@@ -1580,7 +1678,7 @@ body.modal-open{overflow:hidden}
       tags: ['Python', '홈택스', 'Excel']
     },
     {
-      id: 'a4', mark: '리서치', name: '리서치헌터', builder: '최민지 · 데이터 엔지니어',
+      id: 'a4', track: 'quick', mark: '리서치', name: '리서치헌터', builder: '최민지 · 데이터 엔지니어',
       cat: '데이터·리서치', monthly: 29, once: 0, setup: '3일', as: '구독 기간 내 무제한 수정',
       rating: 4.9, reviews: 35, clients: 19,
       desc: '경쟁사 가격·재고·리뷰를 매일 수집해 슬랙으로 요약 리포트를 보냅니다.',
@@ -1755,7 +1853,7 @@ body.modal-open{overflow:hidden}
 
   /* ---------- state ---------- */
   var state = {
-    q: '', cat: '전체', pay: 'all', sort: 'latest',
+    q: '', cat: '전체', track: 'all', pay: 'all', sort: 'latest',
     jobs: [], agents: SEED_AGENTS,
     currentJob: null, currentAgent: null, currentBuilder: null, applyJob: null,
     lastFocus: null
@@ -1785,15 +1883,22 @@ body.modal-open{overflow:hidden}
   function payNote(j) { return j.pay === 'monthly' ? '월 구독' : '총액 결제'; }
   function payText(j) { return PAY_LABEL[j.pay] || '협의'; }
   function ddayNum(j) { return parseInt(String(j.deadline || 'D-9').replace(/[^0-9]/g, ''), 10) || 9; }
+  function trackOf(j) { return j.track === 'quick' ? 'quick' : 'job'; }
+  function trackTagHtml(j) {
+    var t = trackOf(j);
+    return '<span class="tag tag-' + t + '">' + TRACK_TAG[t] + '</span>';
+  }
+  function levelOf(j) { return j.level || LEVEL_BY_TRACK[trackOf(j)]; }
 
   /* ---------- filter / sort ---------- */
   function filteredJobs() {
     var q = state.q.trim().toLowerCase();
     var list = state.jobs.filter(function (j) {
       if (state.cat !== '전체' && j.cat !== state.cat) return false;
+      if (state.track !== 'all' && trackOf(j) !== state.track) return false;
       if (state.pay !== 'all' && j.pay !== state.pay) return false;
       if (q) {
-        var hay = [j.title, j.company, j.industry, j.cat, j.desc, j.tools, (j.tags || []).join(' ')].join(' ').toLowerCase();
+        var hay = [j.title, j.company, j.industry, j.cat, j.desc, j.tools, TRACK_LABEL[trackOf(j)], TRACK_TAG[trackOf(j)], (j.tags || []).join(' ')].join(' ').toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
       return true;
@@ -1815,7 +1920,7 @@ body.modal-open{overflow:hidden}
       '<article class="spot">' +
         '<div class="spot-co">' + esc(j.company) + (j.industry ? ' · ' + esc(j.industry) : '') + '</div>' +
         '<h3><button class="link-title" type="button" data-job="' + esc(j.id) + '">' + esc(j.title) + '</button></h3>' +
-        '<div class="spot-tags">' + (j.pay === 'monthly' ? '<span class="tag tag-check">점검 후 구독</span>' : '') + (j.tags || []).slice(0, 3).map(tagHtml).join('') + '</div>' +
+        '<div class="spot-tags">' + trackTagHtml(j) + (j.pay === 'monthly' ? '<span class="tag tag-check">점검 후 구독</span>' : '') + (j.tags || []).slice(0, 3).map(tagHtml).join('') + '</div>' +
         '<div class="spot-pay">' + priceLine(j) + '<span>' + payNote(j) + '</span></div>' +
         '<div class="spot-foot">' +
           '<span class="dday">마감 ' + esc(j.deadline) + '</span>' +
@@ -1846,7 +1951,7 @@ body.modal-open{overflow:hidden}
             '<button class="link-title" type="button" data-job="' + esc(j.id) + '">' + esc(j.title) + '</button>' +
             (j.hot ? '<span class="tag tag-hot">인기</span>' : '') +
           '</div>' +
-          '<div class="rtags">' + (j.pay === 'monthly' ? '<span class="tag tag-check">점검 후 구독</span>' : '') + tags + '<span class="tag tag-cat">' + esc(j.cat) + '</span></div>' +
+          '<div class="rtags">' + trackTagHtml(j) + (j.pay === 'monthly' ? '<span class="tag tag-check">점검 후 구독</span>' : '') + tags + '<span class="tag tag-cat">' + esc(j.cat) + '</span></div>' +
           '<div class="rsub">' + esc(j.volume || '협의') + ' · 등록 ' + esc(j.posted) + '</div>' +
         '</div>' +
         '<div class="rpay"><b>' + priceLine(j) + '</b><span>' + payNote(j) + '</span></div>' +
@@ -1882,10 +1987,18 @@ body.modal-open{overflow:hidden}
         : state.jobs.filter(function (j) { return j.cat === c; }).length;
       el.textContent = n ? String(n) : '';
     });
+    $$('[data-track-count]').forEach(function (el) {
+      var t = el.getAttribute('data-track-count');
+      var n = t === 'all'
+        ? state.jobs.length
+        : state.jobs.filter(function (j) { return trackOf(j) === t; }).length;
+      el.textContent = String(n);
+    });
     var stat = $('#gnb-stat');
     if (stat) {
-      var urgent = state.jobs.filter(function (j) { return ddayNum(j) <= 3; }).length;
-      stat.textContent = '공고 ' + state.jobs.length + '건 · 마감 임박 ' + urgent + '건 · 빌더 41명 활동 중';
+      var jobN = state.jobs.filter(function (j) { return trackOf(j) === 'job'; }).length;
+      var quickN = state.jobs.filter(function (j) { return trackOf(j) === 'quick'; }).length;
+      stat.textContent = '공고 ' + state.jobs.length + '건 · Job ' + jobN + ' · Quick ' + quickN;
     }
   }
 
@@ -1997,6 +2110,51 @@ body.modal-open{overflow:hidden}
       if (el) el.hidden = !monthly;
     });
   }
+  function termOptions(track) {
+    return track === 'quick'
+      ? ['1일 이내', '2일 이내', '3일 이내', '5일 이내', '일정 협의']
+      : ['1주 이내', '2주 이내', '3주 이내', '4주 이내', '일정 협의'];
+  }
+  function trackGuideHtml(track) {
+    if (track === 'quick') {
+      return '<b>Quick 트랙</b> — 하루·한 달에 반복되는 <b>단일 업무</b>를 1~5일 안에 자동화합니다. 구독료 입금 전 샘플 10건을 먼저 점검하고, 통과 후 월 구독으로 운영합니다. 자동화가 3개 이상 쌓이면 AI 직무(Job)로 승격을 제안합니다. <span class="lv">L1~L2</span>';
+    }
+    return '<b>Job 트랙</b> — 사람이 하던 업무를 범위·연동·판단 규칙까지 정의해 1~4주 동안 맞춤 제작합니다. <b>사전 데모 → 마일스톤 단위 검수 → 실데이터 파일럿 검수</b> 순서로 진행하고, 내부 시스템 연동·조건 판단이 포함됩니다. <span class="lv">L2~L3</span>';
+  }
+  function applyTrackMode(form, force) {
+    if (!form) return;
+    var picked = form.querySelector('input[name="track"]:checked');
+    var track = picked ? picked.value : 'job';
+    var changed = form.getAttribute('data-track') !== track;
+    form.setAttribute('data-track', track);
+    var guide = document.getElementById('track-guide');
+    if (guide) {
+      guide.className = 'track-guide' + (track === 'quick' ? ' quick' : '');
+      guide.innerHTML = trackGuideHtml(track);
+    }
+    var hint = document.getElementById('budget-hint');
+    if (hint) {
+      hint.textContent = track === 'quick'
+        ? 'Quick은 단일 업무 기준입니다. 선점검 후 월 구독 금액(또는 1회성 총액)을 적어 주세요.'
+        : 'Job은 1~4주 맞춤 제작 기준입니다. 월 운영비(또는 1회성 총액)를 적어 주세요.';
+    }
+    var desc = document.getElementById('p-desc');
+    if (desc) {
+      desc.placeholder = track === 'quick'
+        ? '지금 반복해서 하는 단일 업무와 처리량, 예외 상황을 적어 주세요. 예: 배송·교환 문의 답변 초안을 하루 80건 만듭니다.'
+        : '사람이 하고 있는 업무의 범위, 판단 규칙, 연동할 시스템을 적어 주세요. 예: 거래처 세금계산서를 모아 금액을 검증하고 월말 정산표를 만듭니다.';
+    }
+    if (force || changed) {
+      var sel = form.elements.term;
+      if (sel) {
+        var opts = termOptions(track);
+        var keep = sel.value;
+        sel.innerHTML = opts.map(function (o) { return '<option>' + o + '</option>'; }).join('');
+        if (opts.indexOf(keep) >= 0) sel.value = keep;
+        else sel.selectedIndex = track === 'quick' ? 2 : 0;
+      }
+    }
+  }
   function showConfirm(wrapId, html, formEl) {
     var wrap = document.getElementById(wrapId);
     if (!wrap) return;
@@ -2040,8 +2198,11 @@ body.modal-open{overflow:hidden}
 
     body.innerHTML = '' +
       '<div class="d-top">' +
+        '<span class="tag tag-' + trackOf(j) + '">' + TRACK_LABEL[trackOf(j)] + '(' + TRACK_TAG[trackOf(j)] + ')</span>' +
         '<span class="tag tag-cat">' + esc(j.cat) + '</span>' +
         '<span class="tag">' + payText(j) + '</span>' +
+        '<span class="tag">' + levelOf(j) + ' 수준</span>' +
+        '<span class="tag tag-check">휴먼 승인</span>' +
         (j.hot ? '<span class="tag tag-hot">인기</span>' : '') +
         '<span style="margin-left:auto;font-size:11.5px;color:#94A3B8">' + esc(j.posted) + ' 등록</span>' +
       '</div>' +
@@ -2060,8 +2221,11 @@ body.modal-open{overflow:hidden}
           '<div><span class="k">하루 처리량</span><span class="v">' + esc(j.volume || '협의') + '</span></div>' +
           '<div><span class="k">사용 중인 툴</span><span class="v">' + esc(j.tools || '협의') + '</span></div>' +
           '<div><span class="k">과금 방식</span><span class="v">' + payText(j) + '</span></div>' +
-          (j.pay === 'monthly' ? '<div><span class="k">입금 전 점검</span><span class="v">샘플 10건 · 무료 점검</span></div>' : '') +
-          (j.pay === 'monthly' ? '<div><span class="k">점검 기준</span><span class="v">' + esc(j.check || DEFAULT_CHECK) + '</span></div>' : '') +
+          '<div><span class="k">진행 트랙</span><span class="v">' + TRACK_LABEL[trackOf(j)] + ' · ' + levelOf(j) + '</span></div>' +
+          '<div><span class="k">휴먼 승인</span><span class="v">결제·외부 발송·삭제·세금계산서 발행 전 담당자 승인</span></div>' +
+          (trackOf(j) === 'quick' && j.pay === 'monthly' ? '<div><span class="k">입금 전 점검</span><span class="v">샘플 10건 · 무료 점검</span></div>' : '') +
+          (trackOf(j) === 'quick' && j.pay === 'monthly' ? '<div><span class="k">점검 기준</span><span class="v">' + esc(j.check || DEFAULT_CHECK) + '</span></div>' : '') +
+          (trackOf(j) === 'job' ? '<div><span class="k">진행 절차</span><span class="v">사전 데모 → 마일스톤 검수 → 실데이터 파일럿</span></div>' : '') +
           (j.pay === 'monthly' ? '<div><span class="k">API 사용료</span><span class="v">' + (j.apicost === 'client' ? '의뢰인 별도 부담' : '구독료 포함') + '</span></div>' : '') +
           (j.pay === 'monthly' && Number(j.setupFee) > 0 ? '<div><span class="k">초기 세팅비</span><span class="v">' + num(j.setupFee) + '만원 (1회)</span></div>' : '') +
         '</div>' +
@@ -2070,9 +2234,14 @@ body.modal-open{overflow:hidden}
         '<div class="bf-chips">' + builderChips(j.id, 2) + '</div>' +
         '<p class="bf-fine">빌더 이름을 누르면 이력서·포트폴리오와 신분인증 상태를 볼 수 있습니다. 전체 지원 목록은 점검 요청 후 공개됩니다.</p>' +
       '</div>' +
-      '<div class="notice"><b>선점검 후구독으로 진행됩니다</b> — 구독료 입금 전 빌더 테스트 환경에서 샘플 10건을 점검하고, 「점검 완료」 승인 뒤에 첫 달 구독료를 입금합니다. 점검 단계에서는 원본 코드와 의뢰인 실계정을 넘기지 않아 양쪽이 보호됩니다. 월 구독 중 장애가 48시간 안에 고쳐지지 않으면 남은 일수를 일할 계산해 환불합니다.</div>';
+      (trackOf(j) === 'quick'
+        ? '<div class="notice"><b>선점검 후구독으로 진행됩니다</b> — 구독료 입금 전 빌더 테스트 환경에서 샘플 10건을 점검하고, 「점검 완료」 승인 뒤에 첫 달 구독료를 입금합니다. 점검 단계에서는 원본 코드와 의뢰인 실계정을 넘기지 않아 양쪽이 보호됩니다. 월 구독 중 장애가 48시간 안에 고쳐지지 않으면 남은 일수를 일할 계산해 환불합니다.</div>'
+        : '<div class="notice"><b>AI 직무(Job) 트랙으로 진행됩니다</b> — 사전 데모로 범위와 판단 규칙을 합의한 뒤, 마일스톤 단위 검수 → 실데이터 파일럿 검수 순서로 진행합니다. 승인 전에는 다음 단계로 넘어가지 않으며, 파일럿 기준을 통과하지 못하면 정식 전환·잔금 청구를 하지 않습니다.</div>') +
+      '<div class="notice" style="margin-top:8px"><b>에이전트 수준 ' + levelOf(j) + ' · 휴먼 승인</b> — 결제·외부 발송·삭제·세금계산서 발행처럼 되돌릴 수 없는 작업은 담당자 승인 없이 실행하지 않습니다. 완전 자율(L4)은 등록·매칭하지 않습니다.</div>';
 
-    $('#job-detail-note').textContent = '입금 전 샘플 10건 점검 · 점검 완료 후 첫 달 구독료';
+    $('#job-detail-note').textContent = trackOf(j) === 'quick'
+      ? (j.pay === 'monthly' ? '입금 전 샘플 10건 점검 · 점검 완료 후 첫 달 구독료' : '입금 전 샘플 10건 점검 · 점검 완료 후 잔금')
+      : '사전 데모 → 마일스톤 검수 → 실데이터 파일럿 검수';
     $('#job-apply-btn').setAttribute('data-job-apply', j.id);
     openModal('modal-job');
   }
@@ -2083,7 +2252,7 @@ body.modal-open{overflow:hidden}
     state.applyJob = j ? j.id : null;
     resetPanel('apply-wrap', 'apply-form');
     $('#apply-target').textContent = j
-      ? '지원 대상 · ' + j.title + ' (' + budgetText(j) + ')'
+      ? '지원 대상 · ' + j.title + ' (' + TRACK_LABEL[trackOf(j)] + ' · ' + budgetText(j) + ')'
       : '지원 대상 공고';
     var form = $('#apply-form');
     if (j) {
@@ -2126,10 +2295,14 @@ body.modal-open{overflow:hidden}
           '<div><span class="k">셋업 기간</span><span class="v">' + esc(a.setup) + '</span></div>' +
           '<div><span class="k">A/S</span><span class="v">' + esc(a.as) + '</span></div>' +
           '<div><span class="k">카테고리</span><span class="v">' + esc(cat) + '</span></div>' +
+          '<div><span class="k">진행 트랙</span><span class="v">' + TRACK_LABEL[a.track || 'quick'] + ' · ' + LEVEL_BY_TRACK[a.track || 'quick'] + '</span></div>' +
         '</div>' +
       '</div>' +
       '<div class="d-sec"><h4>구성</h4><ul class="d-list">' + a.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
-      '<div class="notice"><b>도입하면</b> — 구독료 입금 전 빌더 테스트 환경에서 샘플 10건을 먼저 돌려 봅니다. 결과를 확인하고 「점검 완료」를 승인한 뒤에 첫 달 구독료가 청구되고, 정식 계정 연동이 시작됩니다. 평점 ' + a.rating.toFixed(1) + ' · 도입 ' + a.clients + '곳.</div>';
+      '<div class="notice"><b>도입하면</b> — ' + (a.track === 'job'
+        ? '사전 데모로 범위를 합의하고 마일스톤 단위 검수 → 실데이터 파일럿 검수를 거쳐 정식 배치합니다.'
+        : '구독료 입금 전 빌더 테스트 환경에서 샘플 10건을 먼저 돌려 봅니다. 결과를 확인하고 「점검 완료」를 승인한 뒤에 첫 달 구독료가 청구되고, 정식 계정 연동이 시작됩니다.') +
+        ' 평점 ' + a.rating.toFixed(1) + ' · 도입 ' + a.clients + '곳 (시연용 샘플). 결제·외부 발송·삭제 같은 비가역 작업은 담당자 승인 없이 실행하지 않습니다.</div>';
     $('#agent-detail-note').textContent = '셋업 ' + a.setup + ' · ' + a.as;
     openModal('modal-agent');
   }
@@ -2231,9 +2404,11 @@ body.modal-open{overflow:hidden}
     var form = $('#post-form');
     if (!form || !b) return;
     var ag = findAgent(b.agent);
+    var track = ag && ag.track === 'quick' ? 'quick' : 'job';
     form.reset();
     clearErrors(form);
-    form.elements.title.value = '무료 샘플 10건 점검 요청 · ' + b.name + ' (' + b.handle + ')';
+    form.elements.track.value = track;
+    form.elements.title.value = (track === 'quick' ? '무료 샘플 10건 점검 요청 · ' : '사전 데모·샘플 점검 요청 · ') + b.name + ' (' + b.handle + ')';
     form.elements.industry.value = '빌더 무료 점검 요청';
     if (ag) {
       form.elements.cat.value = ag.cat;
@@ -2245,20 +2420,26 @@ body.modal-open{overflow:hidden}
         form.elements.budget.value = ag.once;
       }
       form.elements.tools.value = ag.tags.join(', ');
-      form.elements.desc.value = '「' + ag.name + '」 도입 전에 샘플 10건 점검을 요청합니다.\n' +
-        '점검 기준: ' + DEFAULT_CHECK + '\n' +
+      form.elements.desc.value = '「' + ag.name + '」 도입 전에 ' + (track === 'quick' ? '샘플 10건 점검' : '사전 데모와 샘플 점검') + '을 요청합니다.\n' +
+        (track === 'quick'
+          ? '점검 기준: ' + DEFAULT_CHECK + '\n통과 후 월 구독으로 진행하고 싶습니다.\n'
+          : '사전 데모에서 확인할 범위: \n마일스톤 검수 기준: \n실데이터 파일럿 검수 기준: \n') +
         '확인하고 싶은 것: ';
     }
     syncSeg(form);
+    applyTrackMode(form, true);
     closeAll();
     openModal('modal-post');
-    toast(b.name + ' 빌더에게 보낼 점검 요청서를 열었습니다. 내용 확인 후 등록해 주세요.');
+    toast(b.name + ' 빌더에게 보낼 ' + (track === 'quick' ? '점검' : '사전 데모') + ' 요청서를 열었습니다. 내용 확인 후 등록해 주세요.');
   }
 
   function prefillPost(a) {
     var form = $('#post-form');
+    if (!form || !a) return;
+    var track = a.track === 'quick' ? 'quick' : 'job';
     form.reset();
     clearErrors(form);
+    form.elements.track.value = track;
     form.elements.title.value = a.name + ' 도입 문의';
     form.elements.company.value = a.builder.split('·')[0].trim();
     form.elements.industry.value = 'AI 도입 문의';
@@ -2271,13 +2452,15 @@ body.modal-open{overflow:hidden}
       form.elements.budget.value = a.once;
     }
     form.elements.tools.value = a.tags.join(', ');
-    form.elements.desc.value = a.name + ' 도입을 검토하고 있습니다. ' + a.desc;
+    form.elements.desc.value = a.name + ' 도입을 검토하고 있습니다. ' + a.desc +
+      (track === 'job'
+        ? '\n사전 데모 → 마일스톤 검수 → 실데이터 파일럿 검수 일정을 함께 확인하고 싶습니다.'
+        : '\n샘플 점검 후 월 구독으로 진행하고 싶습니다.');
     syncSeg(form);
-    var hint = $('#budget-hint');
-    if (hint) hint.textContent = a.monthly > 0 ? '월 구독이면 한 달에 낼 금액을 적어 주세요.' : '1회성 구축이면 전체 금액을 적어 주세요.';
+    applyTrackMode(form, true);
     closeAll();
     openModal('modal-post');
-    toast(a.name + ' 정보를 공고에 채웠습니다');
+    toast(a.name + ' 정보를 공고에 채웠습니다 (' + TRACK_LABEL[track] + ' 트랙)');
   }
 
   /* ---------- sidebar tabs ---------- */
@@ -2304,6 +2487,13 @@ body.modal-open{overflow:hidden}
     state.cat = cat;
     $$('#cat-chips [data-cat]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-cat') === cat));
+    });
+    renderList();
+  }
+  function setTrack(track) {
+    state.track = track;
+    $$('#track-chips [data-track]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-track') === track));
     });
     renderList();
   }
@@ -2339,8 +2529,7 @@ body.modal-open{overflow:hidden}
             pf.reset();
             clearErrors(pf);
             syncSeg(pf);
-            var hint = $('#budget-hint');
-            if (hint) hint.textContent = '1회성은 총액, 월 구독은 월 금액으로 적어 주세요.';
+            applyTrackMode(pf, true);
           }
         }
       }
@@ -2434,8 +2623,14 @@ body.modal-open{overflow:hidden}
       var nav = btn.getAttribute('data-nav');
       $$('#gnb [data-nav]').forEach(function (b) { b.classList.toggle('on', b === btn); });
       if (nav === 'board') {
-        setCat('전체'); setPay('all'); setQuery('', false);
+        setCat('전체'); setTrack('all'); setPay('all'); setQuery('', false);
         scrollToEl('#board');
+      } else if (nav === 'track-job') {
+        setCat('전체'); setTrack('job'); setQuery('', false);
+        scrollToEl('#list-sec');
+      } else if (nav === 'track-quick') {
+        setCat('전체'); setTrack('quick'); setQuery('', false);
+        scrollToEl('#list-sec');
       } else if (nav === 'agents') {
         scrollToEl('#agents');
       } else if (nav === 'monthly') {
@@ -2453,6 +2648,10 @@ body.modal-open{overflow:hidden}
     var b = e.target.closest('[data-cat]');
     if (b) setCat(b.getAttribute('data-cat'));
   });
+  $('#track-chips').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-track]');
+    if (b) setTrack(b.getAttribute('data-track'));
+  });
   $('#pay-chips').addEventListener('click', function (e) {
     var b = e.target.closest('[data-pay]');
     if (b) setPay(b.getAttribute('data-pay'));
@@ -2463,6 +2662,7 @@ body.modal-open{overflow:hidden}
   });
   $('#reset-filters').addEventListener('click', function () {
     setCat('전체');
+    setTrack('all');
     setPay('all');
     setQuery('', false);
     state.sort = 'latest';
@@ -2496,12 +2696,9 @@ body.modal-open{overflow:hidden}
     }
   });
   postForm.addEventListener('change', function (e) {
-    if (e.target.name === 'pay') {
+    if (e.target.name === 'pay' || e.target.name === 'track') {
       syncSeg(postForm);
-      var hint = $('#budget-hint');
-      if (hint) hint.textContent = e.target.value === 'monthly'
-        ? '월 구독이면 한 달에 낼 금액을 적어 주세요.'
-        : '1회성 구축이면 전체 금액을 적어 주세요.';
+      applyTrackMode(postForm, false);
     }
     if (e.target.matches('[data-required]')) {
       var w = e.target.closest('.field');
@@ -2517,11 +2714,14 @@ body.modal-open{overflow:hidden}
     }
     var tools = postForm.elements.tools.value.trim();
     var toolTags = commaList(tools).slice(0, 3);
+    var track = postForm.elements.track.value === 'quick' ? 'quick' : 'job';
     var job = {
       id: 'u-' + Date.now(),
       ts: Date.now(),
       spot: false,
       hot: false,
+      track: track,
+      level: LEVEL_BY_TRACK[track],
       cat: postForm.elements.cat.value,
       pay: postForm.elements.pay.value,
       budget: Math.max(1, Math.round(Number(postForm.elements.budget.value))),
@@ -2539,7 +2739,7 @@ body.modal-open{overflow:hidden}
       setupFee: postForm.elements.pay.value === 'monthly'
         ? Math.max(0, Math.round(Number(postForm.elements.setupFee.value || 0)))
         : 0,
-      deadline: 'D-14',
+      deadline: track === 'quick' ? 'D-7' : 'D-14',
       applicants: 0,
       posted: '방금 전'
     };
@@ -2558,6 +2758,7 @@ body.modal-open{overflow:hidden}
     postForm.reset();
     clearErrors(postForm);
     syncSeg(postForm);
+    applyTrackMode(postForm, true);
 
     var row = document.querySelector('[data-row="' + job.id + '"]');
     if (row) {
@@ -2695,6 +2896,7 @@ body.modal-open{overflow:hidden}
   /* ---------- boot ---------- */
   var saved = loadJobs();
   state.jobs = saved || JSON.parse(JSON.stringify(SEED_JOBS));
+  applyTrackMode(postForm, true);
   renderSpot();
   renderList();
   renderAgents();
