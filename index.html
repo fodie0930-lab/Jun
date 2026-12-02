@@ -727,7 +727,7 @@ body.modal-open{overflow:hidden}
     <section class="sec" id="board">
       <div class="sec-head">
         <h2>주목할 만한 AI 구함 공고</h2>
-        <span class="desc">시연용 샘플 공고 · 입금 전 샘플 점검부터 · 마감 임박순</span>
+        <span class="desc">시연용 샘플 공고 · 트랙별 점검·검수 기준 · 마감 임박순</span>
         <button class="more" type="button" data-scroll="#job-list">
           전체 공고 보기
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg>
@@ -770,7 +770,7 @@ body.modal-open{overflow:hidden}
     <!-- live list -->
     <section class="sec" id="list-sec">
       <div class="sec-head">
-        <h2>실시간 AI 구함</h2>
+        <h2>AI 구함 공고</h2>
         <span class="cnt" id="board-count">총 8건</span>
         <span class="desc">시연용 샘플 · 신규 등록 순 · 지원 무료</span>
         <button class="more" type="button" data-open="modal-post">공고 등록</button>
@@ -1120,7 +1120,7 @@ body.modal-open{overflow:hidden}
                 <span class="d">한 번 만들고 내 소유 · 총액 결제</span>
               </label>
             </div>
-            <p class="hint">월 구독이 기본입니다. 구독료는 샘플 점검을 통과한 뒤에 청구됩니다.</p>
+            <p class="hint" id="hint-pay">월 구독이 기본입니다. 구독료는 샘플 점검을 통과한 뒤에 청구됩니다.</p>
           </div>
 
           <div class="field" id="field-setupfee">
@@ -1142,9 +1142,9 @@ body.modal-open{overflow:hidden}
           </div>
 
           <div class="field full">
-            <label for="p-check">구독료 입금 전 점검 기준</label>
+            <label for="p-check" id="label-check">구독료 입금 전 점검 기준</label>
             <input id="p-check" name="check" type="text" maxlength="120" value="샘플 10건 통과율 90% 이상 · 응답 5초 이내">
-            <p class="hint">입금 전 빌더 테스트 환경에서 이 기준으로 샘플 10건을 점검합니다. 비우면 플랫폼 기본 기준이 적용됩니다.</p>
+            <p class="hint" id="hint-check">입금 전 빌더 테스트 환경에서 이 기준으로 샘플 10건을 점검합니다. 비우면 플랫폼 기본 기준이 적용됩니다.</p>
           </div>
 
           <div class="field">
@@ -1297,7 +1297,7 @@ body.modal-open{overflow:hidden}
           </div>
         </div>
         <div class="modal-f">
-          <span class="note">지원 무료 · 선정되면 샘플 점검 일정 안내</span>
+          <span class="note">지원 무료 · 선정되면 트랙별 점검·데모 일정 안내</span>
           <button class="btn btn-md btn-ghost" type="button" data-close>취소</button>
           <button class="btn btn-md btn-blue" type="submit">지원 보내기</button>
         </div>
@@ -1566,6 +1566,7 @@ body.modal-open{overflow:hidden}
   var TRACK_TAG = { job: 'Job', quick: 'Quick' };
   var LEVEL_BY_TRACK = { job: 'L2~L3', quick: 'L1~L2' };
   var DEFAULT_CHECK = '샘플 10건 통과율 90% 이상 · 응답 5초 이내';
+  var JOB_CHECK = '실데이터 파일럿 통과율 90% 이상 · 오류 0건';
   var CAT_LIST = ['마케팅·콘텐츠', '엑셀·정산', 'CS·예약', '데이터·리서치'];
 
   /* ---------- seed data ---------- */
@@ -2144,7 +2145,25 @@ body.modal-open{overflow:hidden}
         ? '지금 반복해서 하는 단일 업무와 처리량, 예외 상황을 적어 주세요. 예: 배송·교환 문의 답변 초안을 하루 80건 만듭니다.'
         : '사람이 하고 있는 업무의 범위, 판단 규칙, 연동할 시스템을 적어 주세요. 예: 거래처 세금계산서를 모아 금액을 검증하고 월말 정산표를 만듭니다.';
     }
+    var labelCheck = document.getElementById('label-check');
+    var hintCheck = document.getElementById('hint-check');
+    var hintPay = document.getElementById('hint-pay');
+    if (labelCheck) labelCheck.textContent = track === 'quick' ? '구독료 입금 전 점검 기준' : '실데이터 파일럿 검수 기준';
+    if (hintCheck) {
+      hintCheck.textContent = track === 'quick'
+        ? '입금 전 빌더 테스트 환경에서 이 기준으로 샘플 10건을 점검합니다. 비우면 플랫폼 기본 기준이 적용됩니다.'
+        : '마일스톤 검수 뒤 의뢰인 데이터로 파일럿 검수할 기준입니다. 비우면 플랫폼 기본 기준이 적용됩니다.';
+    }
+    if (hintPay) {
+      hintPay.textContent = track === 'quick'
+        ? '월 구독이 기본입니다. 구독료는 샘플 점검을 통과한 뒤에 청구됩니다.'
+        : '월 운영 구독 또는 1회성 구축 중 선택합니다. 각 단계는 검수 승인 뒤에 다음으로 넘어갑니다.';
+    }
     if (force || changed) {
+      var check = form.elements.check;
+      if (check && (!check.value.trim() || check.value === DEFAULT_CHECK || check.value === JOB_CHECK)) {
+        check.value = track === 'quick' ? DEFAULT_CHECK : JOB_CHECK;
+      }
       var sel = form.elements.term;
       if (sel) {
         var opts = termOptions(track);
@@ -2226,6 +2245,7 @@ body.modal-open{overflow:hidden}
           (trackOf(j) === 'quick' && j.pay === 'monthly' ? '<div><span class="k">입금 전 점검</span><span class="v">샘플 10건 · 무료 점검</span></div>' : '') +
           (trackOf(j) === 'quick' && j.pay === 'monthly' ? '<div><span class="k">점검 기준</span><span class="v">' + esc(j.check || DEFAULT_CHECK) + '</span></div>' : '') +
           (trackOf(j) === 'job' ? '<div><span class="k">진행 절차</span><span class="v">사전 데모 → 마일스톤 검수 → 실데이터 파일럿</span></div>' : '') +
+          (trackOf(j) === 'job' ? '<div><span class="k">파일럿 검수 기준</span><span class="v">' + esc(j.check || JOB_CHECK) + '</span></div>' : '') +
           (j.pay === 'monthly' ? '<div><span class="k">API 사용료</span><span class="v">' + (j.apicost === 'client' ? '의뢰인 별도 부담' : '구독료 포함') + '</span></div>' : '') +
           (j.pay === 'monthly' && Number(j.setupFee) > 0 ? '<div><span class="k">초기 세팅비</span><span class="v">' + num(j.setupFee) + '만원 (1회)</span></div>' : '') +
         '</div>' +
@@ -2811,7 +2831,7 @@ body.modal-open{overflow:hidden}
       '<div class="ico">✓</div>' +
       '<h3>지원이 접수되었습니다</h3>' +
       '<p>' + (job ? '의뢰인 <b>' + esc(job.company) + '</b>에게 <b>' + esc(name) + '</b>의 지원이 전달됩니다.' : '지원이 접수되었습니다.') +
-      '<br>의뢰인이 선택하면 샘플 점검 일정과 함께 연락이 갑니다.</p>' +
+      '<br>' + (job && trackOf(job) === 'job' ? '의뢰인이 선택하면 사전 데모·마일스톤 검수 일정과 함께 연락이 갑니다.' : '의뢰인이 선택하면 샘플 점검 일정과 함께 연락이 갑니다.') + '</p>' +
       '<div class="summary">' +
         (job ? '<div><span class="k">지원한 공고</span><span class="v">' + esc(job.title) + '</span></div>' : '') +
         '<div><span class="k">AI 이름</span><span class="v">' + esc(name) + '</span></div>' +
